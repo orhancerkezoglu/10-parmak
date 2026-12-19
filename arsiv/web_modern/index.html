@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10 Parmak</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ===== Açılış ===== -->
+  <section id="screen-splash" class="screen active" tabindex="-1">
+    <div class="splash-card">
+      <div class="logo big"><span class="logo-mark">10</span><span class="logo-text">PARMAK</span></div>
+      <p class="splash-sub">Türkçe F ve Q klavye için on parmak yazma çalışması</p>
+      <svg class="splash-keys" viewBox="0 0 420 120" aria-hidden="true">
+        <g fill="none" stroke="currentColor" stroke-width="2" opacity=".35">
+          <rect x="10" y="10" width="46" height="46" rx="8"/><rect x="66" y="10" width="46" height="46" rx="8"/>
+          <rect x="122" y="10" width="46" height="46" rx="8"/><rect x="178" y="10" width="46" height="46" rx="8"/>
+          <rect x="234" y="10" width="46" height="46" rx="8"/><rect x="290" y="10" width="46" height="46" rx="8"/>
+          <rect x="346" y="10" width="46" height="46" rx="8"/>
+          <rect x="38" y="66" width="46" height="46" rx="8"/><rect x="94" y="66" width="46" height="46" rx="8"/>
+          <rect x="150" y="66" width="130" height="46" rx="8"/><rect x="290" y="66" width="46" height="46" rx="8"/>
+        </g>
+      </svg>
+      <button class="btn primary" id="splash-go">Başlamak için tıklayın</button>
+    </div>
+  </section>
+
+  <!-- ===== Kullanıcı seçimi ===== -->
+  <section id="screen-users" class="screen">
+    <header class="toolbar">
+      <button class="tb" data-act="user-add" title="Kullanıcı ekle"><span class="ico">＋</span><span class="lbl">Kullanıcı ekle</span></button>
+      <button class="tb" data-act="user-del" title="Kullanıcı sil"><span class="ico">－</span><span class="lbl">Kullanıcı sil</span></button>
+      <button class="tb" data-act="teacher" title="Öğretmen / sınıf görünümü"><span class="ico">🎓</span><span class="lbl">Öğretmen</span></button>
+      <button class="tb" data-act="backup" title="Yedek al / yükle"><span class="ico">💾</span><span class="lbl">Yedek</span></button>
+      <button class="tb" data-act="fullscreen" title="Tam ekran"><span class="ico">⛶</span><span class="lbl">Tam ekran</span></button>
+      <button class="tb" data-act="help" title="Yardım"><span class="ico">?</span><span class="lbl">Yardım</span></button>
+      <div class="tb-spacer"></div>
+      <div class="logo small"><span class="logo-mark">10</span><span class="logo-text">PARMAK</span></div>
+    </header>
+    <div class="users-body">
+      <h2 id="users-title">Başlamak için kullanıcı adınıza tıklayın</h2>
+      <div id="user-list" class="user-list"></div>
+      <p id="user-del-hint" class="hint hidden">Silmek istediğiniz kullanıcıya tıklayın. <button class="link" id="user-del-cancel">Vazgeç</button></p>
+    </div>
+  </section>
+
+  <!-- ===== Ana çalışma ekranı ===== -->
+  <section id="screen-main" class="screen">
+    <header class="toolbar">
+      <button class="tb" data-act="open" title="Ders aç"><span class="ico">📂</span><span class="lbl">Ders aç</span></button>
+      <button class="tb" data-act="speedtest" title="Hız testi"><span class="ico">⏱</span><span class="lbl">Hız testi</span></button>
+      <button class="tb" data-act="custom" title="Serbest metin"><span class="ico">✎</span><span class="lbl">Serbest metin</span></button>
+      <button class="tb" data-act="stats" title="İstatistikler"><span class="ico">📈</span><span class="lbl">İstatistikler</span></button>
+      <button class="tb" data-act="prefs" title="Tercihler"><span class="ico">⚙</span><span class="lbl">Tercihler</span></button>
+      <button class="tb" data-act="fullscreen" title="Tam ekran"><span class="ico">⛶</span><span class="lbl">Tam ekran</span></button>
+      <button class="tb" data-act="help" title="Yardım"><span class="ico">?</span><span class="lbl">Yardım</span></button>
+      <button class="tb" data-act="logoff" title="Kullanıcı değiştir"><span class="ico">⇄</span><span class="lbl">Kullanıcı</span></button>
+      <button class="tb danger" data-act="exit" title="Çıkış"><span class="ico">✕</span><span class="lbl">Çıkış</span></button>
+    </header>
+
+    <div class="infobar">
+      <div class="pill" id="lesson-info">—</div>
+      <div class="pill status" id="lesson-status"></div>
+      <div class="pill user" id="session-user">—</div>
+    </div>
+
+    <div class="typing-panel" id="typing-panel">
+      <div class="tp-buttons">
+        <button class="round go" id="btn-start" title="Başlat (Enter)">▶</button>
+        <button class="round pause" id="btn-pause" title="Duraklat / devam (Esc)" disabled>❚❚</button>
+        <button class="round stop" id="btn-stop" title="Durdur" disabled>■</button>
+      </div>
+      <div class="tp-lines">
+        <label>Örnek satırı</label>
+        <div class="line sample" id="sample-line" aria-live="polite"></div>
+        <label>Giriş satırı</label>
+        <div class="line input" id="input-line"><span class="caret"></span></div>
+        <div class="progress-row">
+          <div class="progress"><div class="bar" id="progress-bar"></div></div>
+          <span id="progress-text">Satır 0 / 0</span>
+          <span class="sep">•</span>
+          <span id="time-text">Süre 00:00</span>
+          <span class="sep">•</span>
+          <span id="target-text"></span>
+        </div>
+        <div class="options">
+          <label><input type="checkbox" id="opt-mask"> Yazdığımı maskele</label>
+          <label><input type="checkbox" id="opt-nobs"> Geri almayı yasakla</label>
+          <label><input type="checkbox" id="opt-block"> Hataları engelle</label>
+          <label><input type="checkbox" id="opt-show"> Hataları göster</label>
+        </div>
+      </div>
+      <div class="overlay-count hidden" id="countdown"></div>
+      <div class="overlay-pause hidden" id="pause-overlay">
+        <div>Duraklatıldı</div>
+        <button class="btn primary" id="btn-resume">Devam et (Esc)</button>
+      </div>
+      <div class="caps-warn hidden" id="caps-warn">Caps Lock açık!</div>
+    </div>
+
+    <div class="lower">
+      <div class="gauge-wrap" id="gauge-wrap">
+        <svg viewBox="0 0 300 300" class="gauge" id="gauge" aria-label="Hız göstergesi"></svg>
+        <div class="gauge-label"><span id="gauge-value">0</span><small>Ortalama net karakter/dk.</small><small id="gauge-live"></small></div>
+      </div>
+      <div class="kb-area">
+        <div class="keyboard" id="keyboard"></div>
+        <div class="kb-footer">
+          <div class="layouts" id="layout-radios">
+            <label><input type="radio" name="layout" value="f"> F</label>
+            <label><input type="radio" name="layout" value="q1"> Q1</label>
+            <label><input type="radio" name="layout" value="q2"> Q2</label>
+            <label><input type="radio" name="layout" value="q3"> Q3</label>
+          </div>
+          <div class="heat-legend hidden" id="heat-legend">Hata ısı haritası açık <button class="link" id="heat-off">kapat</button></div>
+          <div class="capsled">Caps Lock: <span id="caps-led"></span></div>
+        </div>
+      </div>
+    </div>
+    <div class="hands-wrap" id="hands-wrap"><svg viewBox="0 0 640 210" class="hands" id="hands"></svg></div>
+    <textarea id="hidden-input" class="hidden-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Yazı alanı"></textarea>
+  </section>
+
+  <!-- ===== Modal kabı ===== -->
+  <div id="modal-root" class="modal-root hidden">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-head"><h3 id="modal-title"></h3><button class="modal-x" id="modal-x" title="Kapat">✕</button></div>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-foot" id="modal-foot"></div>
+    </div>
+  </div>
+  <div id="toast" class="toast hidden"></div>
+  <input type="file" id="file-input" accept=".json,application/json" class="hidden" multiple>
+</div>
+
+<script src="js/dersler.js"></script>
+<script src="js/klavye.js"></script>
+<script src="js/app.js"></script>
+<script src="js/menuler.js"></script>
+</body>
+</html>

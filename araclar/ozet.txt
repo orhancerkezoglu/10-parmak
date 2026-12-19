@@ -1,0 +1,198 @@
+f1 | F Klavye, Ders 1 | 16 | aaa aaa aaa aaa aaa aaa aaa aaa aaa aaa // kkk kkk kkk kkk kkk kkk kkk kkk kkk kkk
+f2 | F Klavye, Ders 2 | 8 | aka kaka eke keke iki kiki kum kumu kay kaya // em me al ala um uma mum muma
+f3 | F Klavye, Ders 3 | 9 | ak aka kek kem kal kil kel yay uyu // at kat yat yut kit tik et yet met
+f4 | F Klavye, Ders 4 | 9 | ak aka at ata tek teke mat mata // kül kal kul kut il ili kay kaya
+f5 | F Klavye, Ders 5 | 9 | ay yay aya yaya at ata met mete // el ele eli ile il ili kil kili iş tiş
+f6 | F Klavye, Ders 6 | 8 | at ta ay yay mat tam kuy kuyu // il ile kaş yaş Kum Kat Yat Mat
+f7 | F Klavye, Ders 7 | 9 | ak tak tek tik mal mul taş yaş kaş // Mum, Muş, Kuş, Kum, Kut, Tut,
+f8 | F Klavye, Ders 8 | 12 | ak tak tek tik mal mul taş yaş kaş // Kuş Muşa akmış. Ay aymış. Tüm iş imiş.
+f9 | F Klavye, Ders 9 | 9 | ak tak tek tik mal mul taş yaş kaş // il kil, el kel, al kal, Ram Rama Ramak,
+f10 | F Klavye, Ders 10 | 9 | ak tak tek tik mal mul taş yaş kaş // el kel, al kal. ay yay, ır tır. Sıt Sıtma Sırayla
+f11 | F Klavye, Ders 11 | 8 | ak tak tek tük tik mal mul maş taş yaş kaş // Cam, Cami, Cem, Cemse, Cuma, Cura, Cari
+f12 | F Klavye, Ders 12 | 8 | ak tak tek tük tik mal mul maş taş yaş kaş // Ziya, Zati, Zam, Zamlı, Zeyrek, zat, zikr
+f13 | F Klavye, Ders 13 | 10 | ak tak tek tük tik mal mul maş taş yaş kaş // Oya, Omur, Okur, okur okurmu okumuş.
+f14 | F Klavye, Ders 14 | 9 | ak tak tek tük tik mal mul maş taş yaş kaş // Duru, Doku, Dam Dorukta dolu diye duydum.
+f15 | F Klavye, Ders 15 | 10 | ak tak tek tük tik mal mul maş taş yaş kaş // Nazlı, Nermin, Nurcan, Namik nasıl yitmiş.
+f16 | F Klavye, Ders 16 | 9 | ak tak tek tük tik mal mul maş taş yaş kaş // uğra, doğru, doğur. Uğur uğurladı. Ağrı ağladı.
+f17 | F Klavye, Ders 17 | 9 | ak tak tek tük tik mal mul maş taş yaş kaş // Çağ, çamla atlanır. Çam, dağa yakışır.
+f18 | F Klavye, Ders 18 | 9 | ak tak tek tük tik mal mul maş taş yaş kaş // Gazi, Gani, Geyik, Giderken gelen oldu.
+f19 | YOK
+f20 | F Klavye, Ders 20 | 9 | ak tak tek tük tik mal mul maş taş yaş kaş // Vadi, Verdi, Vuslat Vahit vakit vardı.
+f21 | F Klavye, Ders 21 | 9 | ak tak tek tük tik mal mul maş taş yaş kaş // Basra, Bravo, Bahreyin bana biraz bulgur bul.
+f22 | F Klavye, Ders 22 | 10 | ak tak tek tük tik mal mul maş taş yaş kaş // Fiknat, fırsat yarat. Fatih Fiat oto al.
+f23 | F Klavye, Ders 23 | 8 | ak tak tek tük tik mal mul maş taş yaş kaş // Paris, Pakistan, Prusya Pamir pek paktı.
+f24 | F Klavye, Ders 24 | 8 | ak tak tek tük tik mal mul maş taş yaş kaş // Jale, Jandarma, Jak jaluziler açıktı.
+f25 | F Klavye, Ders 25 | 8 | ak tak tek tük tik mal mul maş taş yaş kaş // Ömür öyle ödür doluki öylesine gidiyor.
+f26 | F Klavye, Ders 26 | 10 | ak tak tek tük tik mal mul maş taş yaş kaş // gel; gör; hadi bak; Adana-Afyon
+f27 | F Klavye, Ders 27 | 3 | $$$ $$$ $$$ $$$ $$$ $$$ $$$ $$$ // ??? ??? ??? ??? ??? ??? ??? ???
+f28 | F Klavye, Ders 28 | 8 | ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! // bon ! bon ! bon ! bon ! bon ! bon ! bon ! bon ! bon !
+f29 | F Klavye, Ders 29 | 6 | @ @ @ @ @ @ @ @ @ @ @ @ @ @ @ @ @ @ @ @ @ @ @ @ // @UK @UK  @UK  @UK  @UK  @UK  @UK  @UK  @UK  @UK  @UK
+f30 | F Klavye, Ders 30 | 6 | # # # # # # # # # # # # # # # # # # # # # # # # // #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a
+f31 | F Klavye, Ders 31 | 7 | $ $ $ $ $ $ $ $ $ $ $ $ $ $ $ $ $ $ $ $ $ $ $ $ // $L $L $L $L $L $L $L $L $L $L $L $L $L $L $L
+f32 | F Klavye, Ders 32 | 6 | % % % % % % % % % % % % % % % % % % % % % % % % % // %100 %100 %100 %100 %100 %100 %100 %100 %100
+f33 | F Klavye, Ders 33 | 5 | ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' // McDonald's Murat's İstanbul'a
+f34 | F Klavye, Ders 34 | 5 | & & & & & & & & & & & & & & & & & & & & // &a&a&a&a&a&a&a&a&a&a&a&a&a&a&a
+f35 | F Klavye, Ders 35 | 6 | * * * * * * * * * * * * * * * * * * * * * * * * * // *star*star*star*star*star*star*star*star*
+f36 | F Klavye, Ders 36 | 10 | ( ( ( ( ( ( ( ( ( ( ( ( ( ( ( ( ( ( ( ( // (a(a(a(a(a(a(a(a(a(a(a(a(a(a(a
+f37 | F Klavye, Ders 37 | 5 | _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ // _a_a_a_a_a_a_a_a_a_a_a_a_a_a_a
+f38 | F Klavye, Ders 38 | 8 | + + + + + + + + + + + + + + + + + + + + // +a+a+a+a+a+a+a+a+a+a+a+a+a+a+a
+f39 | F Klavye, Ders 39 | 10 | [ [ [ [ [ [ [ [ [ [ [ [ [ [ [ [ [ [ [ [ // [a[a[a[a[a[a[a[a[a[a[a[a[a[a[a
+f40 | F Klavye, Ders 40 | 10 | { { { { { { { { { { { { { { { { { { { { // {a{a{a{a{a{a{a{a{a{a{a{a{a{a{a
+f41 | F Klavye, Ders 41 | 10 | / / / / / / / / / / / / / / / / / / / / // /a/a/a/a/a/a/a/a/a/a/a/a/a/a/a
+f42 | F Klavye, Ders 42 | 5 | | | | | | | | | | | | | | | | | | | | | // |a|a|a|a|a|a|a|a|a|a|a|a|a|a|a
+f43 | F Klavye, Ders 43 | 5 | " " " " " " " " " " " " " " " " " " " " // "a"a"a"a"a"a"a"a"a"a"a"a"a"a"a
+f44 | F Klavye, Ders 44 | 5 | ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' // 'a'a'a'a'a'a'a'a'a'a'a'a'a'a'a
+f45 | F Klavye, Ders 45 | 10 | < < < < < < < < < < < < < < < < < < < < // <a<a<a<a<a<a<a<a<a<a<a<a<a<a<a
+f46 | F Klavye, Ders 46 | 5 | 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 // 1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a
+f47 | F Klavye, Ders 47 | 5 | 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 // 2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a
+f48 | F Klavye, Ders 48 | 5 | 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 // 3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a
+f49 | F Klavye, Ders 49 | 5 | 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 // 4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a
+f50 | F Klavye, Ders 50 | 5 | 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 // 5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a
+f51 | F Klavye, Ders 51 | 5 | 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 // 6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a
+f52 | F Klavye, Ders 52 | 5 | 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 // 7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a
+f53 | F Klavye, Ders 53 | 5 | 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 // 8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a
+f54 | F Klavye, Ders 54 | 5 | 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 // 9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a
+f55 | F Klavye, Ders 55 | 5 | 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 // 0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a
+f56 | F Klavye, Ders 56 | 7 | q q q q q q q q q q q q q q q q q q q q // qaqaqaqaqaqaqaqaqaqaqaqaqaqaqa
+f57 | F Klavye, Ders 57 | 7 | w w w w w w w w w w w w w w w w w w w w // wawawawawawawawawawawawawawawa
+f58 | F Klavye, Ders 58 | 7 | x x x x x x x x x x x x x x x x x x x x // xaxaxaxaxaxaxaxaxaxaxaxaxaxaxa
+f59 | Orta Düzey, Ders 59 | 9 | Windows XP'de birçok yeni özellik, gelişmiş program ve araçlar // bulunmaktadır. Sistem araçları, donatılar, iletişim ve eğlence
+f60 | Orta Düzey, Ders 60 | 9 | Windows XP Professional'yi kullanmayı seçtiğiniz için // teşekkürler! Pek çok yeni ve heyecan verici özellik elinizin
+f61 | Orta Düzey, Ders 61 | 13 | Öncelikle, göremeyecekleriniz şunlardır: Windows XP // Professional, bilgisayarınızın görünmeyen alanlarında çalışan
+f62 | Orta Düzey, Ders 62 | 16 | Şimdi sıra görebileceklerinizde: Windows XP Professional, // bilgisayarınızı kolay, etkin ve eğlenceli hale getiren pek çok
+f63 | Orta Düzey, Ders 63 | 16 | Windows XP Professional pek çok yeni ve etkin özellik ve // teknoloji sunar. Uzak Masaüstü, Windows başka bir bilgisayardan
+f64 | Orta Düzey, Ders 64 | 16 | İşyerindeki bilgisayarınızı ve kaynaklarınızı evden mi // kullanmak istiyorsunuz? Bilgisayarınızın masaüstünü, birlikte
+f65 | Orta Düzey, Ders 65 | 7 | Windows XP Professional Arama Kılavuzu'nu kullanarak, resim, // müzik ve belgelerin yanı sıra yazıcılar, bilgisayarlar ve
+f66 | Orta Düzey, Ders 66 | 8 | İşletim sistemi dışındaki yazılımları yüklemek, özellikle yeni // yazılım önemli işletim sistemi dosyalarınının yerini alacaksa,
+f67 | Orta Düzey, Ders 67 | 16 | Sistem sorunu durumunda, kişisel veri dosyalarınızı (belgeler, // Internet sık kullanılanları ve e-postanız gibi) kaybetmeden
+f68 | Orta Düzey, Ders 68 | 10 | Windows XP Professional ve bir Internet bağlantısı kullanarak, // sistem ve program hatalarını Microsoft'a bildirebilirsiniz. Bir
+f69 | Orta Düzey, Ders 69 | 7 | Artık, dünyanın her yerindeki kişilerle sanal toplantılar // düzenleyebilirsiniz. NetMeeting ile tartışmalara etkin şekilde
+f70 | Orta Düzey, Ders 70 | 10 | Ekran yazı tipleri için ClearType kullanarak, bilgisayar // ekranınızda sözcüklerin bir sayfadaki sözcüker gibi düzgün
+f71 | Orta Düzey, Ders 71 | 9 | Dizüstü bilgisayarınızın daha büyük bir ekranı olmasını ister // misiniz? Dualview ile ayrı bir monitörü dizüstü bilgisayarınıza
+f72 | Orta Düzey, Ders 72 | 6 | Windows Media Player, bilgisayarınızda tek bir aygıt halinde // birleştirilmiş bir VCR, CD çalar ve radyodur. Dünyanın çapında
+f73 | Orta Düzey, Ders 73 | 4 | Windows XP, resimleri kamerada görüntülemeyi ve bilgisayarınıza // yüklemeyi kolaylaştırır. Resimlerim klasöründe resimlerinizi
+f74 | Orta Düzey, Ders 74 | 4 | Kendi fotoğraflarınızı slayt gösterisi şeklinde, bir ekran // koruyucu olarak kullanın. Dijital fotoğraflarınızı veya
+f75 | YOK
+f76 | Orta Düzey, Ders 76 | 5 | Dijital fotoğrafı da, herhangi bir dosyayı gönderdiğiniz // şekilde e-postayla gönderebilirsiniz. Bununla birlikte, Windows
+f77 | Orta Düzey, Ders 77 | 5 | Yeniden yazılabilir (CD-RW) veya kaydedilebilir (CD-R) CD // sürücünüz varsa fotoğraf, müzik ve verileri CD'ye
+f78 | Orta Düzey, Ders 78 | 5 | Windows XP, parlak, taze ve yeni bir görünümle kullanım // kolaylığı sunan tasarımı birleştiriyor. Masaüstü ve görev
+f79 | Orta Düzey, Ders 79 | 6 | Görev çubuğu, Başlat düğmesi, iletişim kutuları ve diğer // masaüstü öğelerinin yeni görünümü kuşkusuz dikkatinizi
+f80 | Orta Düzey, Ders 80 | 6 | Yeni Başlat menüsü daha akıllıdır ve daha çok özelleştirme // seçeneği sunar. Size, oturum açan kişiyi gösterir. En sık
+f81 | İleri Düzey, Ders 81 | 6 | Macromedia Flash MX is the professional standard authoring tool // for producing high-impact Web experiences. Whether you are
+f82 | İleri Düzey, Ders 82 | 5 | For Microsoft® Windows: An Intel Pentium 200 MHz or equivalent // processor running Windows 98 SE, Windows ME, Windows NT 4.0,
+f83 | İleri Düzey, Ders 83 | 6 | For the Macintosh: A Power Macintosh running Mac OS 9.1 (or // later) or Mac OS X version 10.1 (or later); 64 MB RAM free
+f84 | İleri Düzey, Ders 84 | 11 | New features in Flash MX enhance the approachability, // creativity, and power of Flash. Designers who require a higher
+f85 | İleri Düzey, Ders 85 | 10 | The powerful Flash MX environment includes enhanced scripting // and debugging tools, built-in code reference, and predefined
+f86 | İleri Düzey, Ders 86 | 10 | The improved ActionScript editor makes it easier for new and // veteran authors to access the full potential of ActionScript.
+f87 | İleri Düzey, Ders 87 | 8 | The improved debugger combines the debugging capabilities // already in existence with an ActionScript debugger by allowing
+f88 | İleri Düzey, Ders 88 | 11 | Macromedia Flash MX movies are graphics, text, animation, and // applications for Web sites. They consist primarily of vector
+f89 | İleri Düzey, Ders 89 | 9 | You've probably watched and interacted with Flash movies on // many Web sites. Millions of Web users have received the Flash
+f90 | İleri Düzey, Ders 90 | 7 | Flash documents, which have the .fla filename extension, // contain all the information required to develop, design, and
+f91 | İleri Düzey, Ders 91 | 7 | Using Flash, you can animate objects to make them appear to // move across the Stage and/or change their shape, size, color,
+f92 | İleri Düzey, Ders 92 | 9 | Flash provides movie clips with defined parameters, called // components, to aid in developing rich user experiences in Flash
+f93 | İleri Düzey, Ders 93 | 7 | ActionScript, the scripting language of Macromedia Flash MX, // lets you add interactivity to a movie. ActionScript provides
+f94 | İleri Düzey, Ders 94 | 8 | In Flash, you use the Actions panel to write scripts with // ActionScript. Using the panel in normal editing mode, you build
+f95 | İleri Düzey, Ders 95 | 9 | In normal mode you build scripts by selecting items from the // Actions toolbox, the list on the left side of the Actions
+f96 | İleri Düzey, Ders 96 | 8 | In normal mode you can add, delete, or change the order of // statements in the Script pane; you can also enter parameters
+f97 | İleri Düzey, Ders 97 | 10 | In expert mode you create scripts by entering ActionScript // directly into the Script pane on the right side of the Actions
+f98 | İleri Düzey, Ders 98 | 9 | Like normal mode, expert mode lets you use the buttons above // the Script pane to find and replace text, set and remove
+f99 | İleri Düzey, Ders 99 | 10 | While working in the Actions panel, you can switch between // normal mode and expert mode at any time. When you switch modes,
+q1 | Q Klavye, Ders 1 | 20 | jjj jjj jjj jjj jjj jjj jjj jjj jjj jjj // fff fff fff fff fff fff fff fff fff fff
+q2 | Q Klavye, Ders 2 | 8 | al kal şal şak saf aks fas asa jak dak sad saka // Aka Şaka Dal Sal Kal Fas Lak
+q3 | Q Klavye, Ders 3 | 10 | Has Hak Hal had dah jah has fas // ggg ggg fgf gfg fag faga gag gaga gaga gaga
+q4 | Q Klavye, Ders 4 | 12 | Gala Gada Gaf gas şaga saga daga // iii iii şiş işi şiş işli şişli fış fişli
+q5 | Q Klavye, Ders 5 | 9 | İl İsak İshak İdil İsa isal safi fahiş // ççç ççç çlç lçl çil çilli ilçi iliç çis çisli
+q6 | Q Klavye, Ders 6 | 8 | ,,, ,,, ş,ş ,ş, aş, şal al, çan, şal al, Ali kaça al, // Sahi, kişi, Sani, saki, Çad, Çan,
+q7 | Q Klavye, Ders 7 | 8 | Has, hafsa, Şah, hara, Dahi, Şaki, Saki, Gafil, // rrr rrr frf rfr far, raf, rafa, ira, dar, dara,
+q8 | Q Klavye, Ders 8 | 10 | Raks raki Riki giriş kiriş Şadi Sadi // uuu uuu juj uju ruj ruju rujluk sur rus urus
+q9 | Q Klavye, Ders 9 | 9 | Usdu guguk kuru Faruk Gafur // mmm mmm jmj mjm jam marj mus Musa
+q10 | Q Klavye, Ders 10 | 9 | Musul, Mahsul maç kaç kaç Malik Masis // vvv vvv fvf vfv fav vaf vali vas vasad
+q11 | Q Klavye, Ders 11 | 9 | Vural Vakur Vikar vaş şal şalvar savar // nnn nnn jnj njn jan naj nar narin ran kan
+q12 | Q Klavye, Ders 12 | 9 | Nalan Nuran Nurdan Nivan handan // ttt ttt ftf tft taf tif fit fat fatih fitil fitnat
+q13 | Q Klavye, Ders 13 | 10 | Tufan, Turan, Tarkan, tuval çatal matal // yyy yyy jyj yjy jay yaj ay yay yaya
+q14 | Q Klavye, Ders 14 | 4 | Yakut, Yusuf, Yasad, yay kay çay tay // qqq qqq aqa qaq q and q  qui quit
+q15 | Q Klavye, Ders 15 | 11 | Quality Ali Tahir gitti Yusuf da gitti // eee eee ded ede de del delik dev devir
+q16 | Q Klavye, Ders 16 | 11 | Erman, Elvan devam eder gider verir gelir // bbb bbb fbf bfb fab fabrika baf bafra
+q17 | Q Klavye, Ders 17 | 11 | Basra, Bayrak, Bilim, burun, bekar, Beşir // ııı ııı kık ıkı akı kakı yakı sakı şakı bakı
+q18 | Q Klavye, Ders 18 | 9 | Işık, Irak, ırmak, bıçak, sıvı, ışıl, mışıl // ooo ooo lol olo lolo lola kola oka oya
+q19 | Q Klavye, Ders 19 | 8 | Osman, Orhan, Of, Okan, Oruç, oje, ova, oda // ccc ccc dcd cdc adcı cadı aca baca bacak
+q20 | Q Klavye, Ders 20 | 9 | Canay, Cumali, Cevher, Civan, cevval, cahil // ööö ööö kök ökö köke söke döke yöke
+q21 | Q Klavye, Ders 21 | 8 | Ömer, Önder, Örsan, öven, döven, köy, // üüü üüü şüş üşü üşüt üşütük üşüttük üşüttüm
+q22 | Q Klavye, Ders 22 | 11 | Ülmen, Ümran, Ünsal, ürümek, üremek, ütmek // ppp ppp şpş pşp paşa paşalık apış yapış yapıştır
+q23 | Q Klavye, Ders 23 | 8 | Pınar, pırasa, Pamir, piyale, Pekin, Pers // zzz zzz aza zaz azca azı kazı mazı yazı arz arzu
+q24 | Q Klavye, Ders 24 | 6 | Zuhal, Zeliha, Zaman, ziraat, zemheri, Zivher // xxx xxx sxs xsx sex sexy xse xenon next text
+q25 | Q Klavye, Ders 25 | 7 | Xenon, Essex, fax, tax, pixel, mixer // ğğğ ğğğ şğş ğşğ aşağı ağ ağa ağam ağan ağalık
+q26 | Q Klavye, Ders 26 | 6 | AĞRI, ağır, çağır, eğri, doğru, yoğun, soğan // www www sws wsw swiss Swiss whisp whisper
+q27 | Q Klavye, Ders 27 | 7 | What, Watt, work, with, when, where // ... ... ş.ş .ş. şaş. baş. taş. yaş. kaş. naaş.
+q28 | Q Klavye, Ders 28 | 7 | gel. Git. Yok. Var. Dar. Jale. Ürün. Paris. // ;;; ;;; Bir kere; oldu; tamam degil mi;
+q29 | Q Klavye, Ders 29 | 6 | @@@ @@@ @@@: @@@; @@@: @@@; // @UK: @UK;  @UK  @UK  @UK:  @UK  @UK;  @UK  @UK  @UK  @UK
+q30 | Q Klavye, Ders 30 | 3 | $$$ $$$ $$$ $$$ $$$ $$$ $$$ $$$ // ??? ??? ??? ??? ??? ??? ??? ???
+q31 | Q Klavye, Ders 31 | 8 | ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! // bon ! bon ! bon ! bon ! bon ! bon ! bon ! bon ! bon !
+q32 | Q Klavye, Ders 32 | 5 | mi ? mu ? o mu ? mi ? mu ? o mu ? // böyle mi ? gidiyor mu ? böyle mi ? gidiyor mu ?
+q33 | Q Klavye, Ders 33 | 6 | # # # # # # # # # # # # # # # # # # # # # # # # // #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a
+q34 | Q Klavye, Ders 34 | 7 | $ $ $ $ $ $ $ $ $ $ $ $ $ $ $ $ $ $ $ $ $ $ $ $ // $L $L $L $L $L $L $L $L $L $L $L $L $L $L $L
+q35 | Q Klavye, Ders 35 | 6 | % % % % % % % % % % % % % % % % % % % % % % % % % // %100 %100 %100 %100 %100 %100 %100 %100 %100
+q36 | Q Klavye, Ders 36 | 5 | ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' // McDonald's Murat's İstanbul'a
+q37 | Q Klavye, Ders 37 | 5 | & & & & & & & & & & & & & & & & & & & & // &a&a&a&a&a&a&a&a&a&a&a&a&a&a&a
+q38 | Q Klavye, Ders 38 | 16 | * * * * * * * * * * * * * * * * * * * * * * * * * // *star*star*star*star*star*star*star*star*
+q39 | Q Klavye, Ders 39 | 10 | ( ( ( ( ( ( ( ( ( ( ( ( ( ( ( ( ( ( ( ( // (a(a(a(a(a(a(a(a(a(a(a(a(a(a(a
+q40 | Q Klavye, Ders 40 | 5 | _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ // _a_a_a_a_a_a_a_a_a_a_a_a_a_a_a
+q41 | Q Klavye, Ders 41 | 8 | + + + + + + + + + + + + + + + + + + + + // +a+a+a+a+a+a+a+a+a+a+a+a+a+a+a
+q42 | Q Klavye, Ders 42 | 10 | [ [ [ [ [ [ [ [ [ [ [ [ [ [ [ [ [ [ [ [ // [a[a[a[a[a[a[a[a[a[a[a[a[a[a[a
+q43 | Q Klavye, Ders 43 | 10 | { { { { { { { { { { { { { { { { { { { { // {a{a{a{a{a{a{a{a{a{a{a{a{a{a{a
+q44 | Q Klavye, Ders 44 | 10 | / / / / / / / / / / / / / / / / / / / / // /a/a/a/a/a/a/a/a/a/a/a/a/a/a/a
+q45 | Q Klavye, Ders 45 | 4 | é é é é é é é é é é é é é é é é é é é é // éaéaéaéaéaéaéaéaéaéaéaéaéaéaéa
+q46 | YOK
+q47 | Q Klavye, Ders 47 | 5 | ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' ' // 'a'a'a'a'a'a'a'a'a'a'a'a'a'a'a
+q48 | Q Klavye, Ders 48 | 7 | kelime bölerken - - - - - - - - // eksi işareti - - - - - - - - - - -
+q49 | Q Klavye, Ders 49 | 5 | 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 // 1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a
+q50 | Q Klavye, Ders 50 | 5 | 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 // 2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a
+q51 | Q Klavye, Ders 51 | 5 | 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 // 3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a
+q52 | Q Klavye, Ders 52 | 5 | 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 // 4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a
+q53 | Q Klavye, Ders 53 | 5 | 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 // 5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a
+q54 | Q Klavye, Ders 54 | 5 | 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 // 6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a
+q55 | Q Klavye, Ders 55 | 5 | 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 // 7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a
+q56 | Q Klavye, Ders 56 | 5 | 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 // 8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a
+q57 | Q Klavye, Ders 57 | 5 | 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 // 9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a
+q58 | Q Klavye, Ders 58 | 5 | 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 // 0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a
+q59 | Orta Düzey, Ders 59 | 9 | Windows XP'de birçok yeni özellik, gelişmiş program ve araçlar // bulunmaktadır. Sistem araçları, donatılar, iletişim ve eğlence
+q60 | Orta Düzey, Ders 60 | 9 | Windows XP Professional'yi kullanmayı seçtiğiniz için // teşekkürler! Pek çok yeni ve heyecan verici özellik elinizin
+q61 | Orta Düzey, Ders 61 | 13 | Öncelikle, göremeyecekleriniz şunlardır: Windows XP // Professional, bilgisayarınızın görünmeyen alanlarında çalışan
+q62 | Orta Düzey, Ders 62 | 16 | Şimdi sıra görebileceklerinizde: Windows XP Professional, // bilgisayarınızı kolay, etkin ve eğlenceli hale getiren pek çok
+q63 | Orta Düzey, Ders 63 | 16 | Windows XP Professional pek çok yeni ve etkin özellik ve // teknoloji sunar. Uzak Masaüstü, Windows başka bir bilgisayardan
+q64 | Orta Düzey, Ders 64 | 16 | İşyerindeki bilgisayarınızı ve kaynaklarınızı evden mi // kullanmak istiyorsunuz? Bilgisayarınızın masaüstünü, birlikte
+q65 | Orta Düzey, Ders 65 | 7 | Windows XP Professional Arama Kılavuzu'nu kullanarak, resim, // müzik ve belgelerin yanı sıra yazıcılar, bilgisayarlar ve
+q66 | Orta Düzey, Ders 66 | 8 | İşletim sistemi dışındaki yazılımları yüklemek, özellikle yeni // yazılım önemli işletim sistemi dosyalarınının yerini alacaksa,
+q67 | Orta Düzey, Ders 67 | 16 | Sistem sorunu durumunda, kişisel veri dosyalarınızı (belgeler, // Internet sık kullanılanları ve e-postanız gibi) kaybetmeden
+q68 | Orta Düzey, Ders 68 | 10 | Windows XP Professional ve bir Internet bağlantısı kullanarak, // sistem ve program hatalarını Microsoft'a bildirebilirsiniz. Bir
+q69 | Orta Düzey, Ders 69 | 7 | Artık, dünyanın her yerindeki kişilerle sanal toplantılar // düzenleyebilirsiniz. NetMeeting ile tartışmalara etkin şekilde
+q70 | Orta Düzey, Ders 70 | 10 | Ekran yazı tipleri için ClearType kullanarak, bilgisayar // ekranınızda sözcüklerin bir sayfadaki sözcüker gibi düzgün
+q71 | Orta Düzey, Ders 71 | 9 | Dizüstü bilgisayarınızın daha büyük bir ekranı olmasını ister // misiniz? Dualview ile ayrı bir monitörü dizüstü bilgisayarınıza
+q72 | Orta Düzey, Ders 72 | 6 | Windows Media Player, bilgisayarınızda tek bir aygıt halinde // birleştirilmiş bir VCR, CD çalar ve radyodur. Dünyanın çapında
+q73 | Orta Düzey, Ders 73 | 4 | Windows XP, resimleri kamerada görüntülemeyi ve bilgisayarınıza // yüklemeyi kolaylaştırır. Resimlerim klasöründe resimlerinizi
+q74 | Orta Düzey, Ders 74 | 4 | Kendi fotoğraflarınızı slayt gösterisi şeklinde, bir ekran // koruyucu olarak kullanın. Dijital fotoğraflarınızı veya
+q75 | YOK
+q76 | Orta Düzey, Ders 76 | 5 | Dijital fotoğrafı da, herhangi bir dosyayı gönderdiğiniz // şekilde e-postayla gönderebilirsiniz. Bununla birlikte, Windows
+q77 | Orta Düzey, Ders 77 | 5 | Yeniden yazılabilir (CD-RW) veya kaydedilebilir (CD-R) CD // sürücünüz varsa fotoğraf, müzik ve verileri CD'ye
+q78 | Orta Düzey, Ders 78 | 5 | Windows XP, parlak, taze ve yeni bir görünümle kullanım // kolaylığı sunan tasarımı birleştiriyor. Masaüstü ve görev
+q79 | Orta Düzey, Ders 79 | 6 | Görev çubuğu, Başlat düğmesi, iletişim kutuları ve diğer // masaüstü öğelerinin yeni görünümü kuşkusuz dikkatinizi
+q80 | Orta Düzey, Ders 80 | 6 | Yeni Başlat menüsü daha akıllıdır ve daha çok özelleştirme // seçeneği sunar. Size, oturum açan kişiyi gösterir. En sık
+q81 | İleri Düzey, Ders 81 | 6 | Macromedia Flash MX is the professional standard authoring tool // for producing high-impact Web experiences. Whether you are
+q82 | İleri Düzey, Ders 82 | 5 | For Microsoft® Windows: An Intel Pentium 200 MHz or equivalent // processor running Windows 98 SE, Windows ME, Windows NT 4.0,
+q83 | İleri Düzey, Ders 83 | 6 | For the Macintosh: A Power Macintosh running Mac OS 9.1 (or // later) or Mac OS X version 10.1 (or later); 64 MB RAM free
+q84 | İleri Düzey, Ders 84 | 11 | New features in Flash MX enhance the approachability, // creativity, and power of Flash. Designers who require a higher
+q85 | İleri Düzey, Ders 85 | 10 | The powerful Flash MX environment includes enhanced scripting // and debugging tools, built-in code reference, and predefined
+q86 | İleri Düzey, Ders 86 | 10 | The improved ActionScript editor makes it easier for new and // veteran authors to access the full potential of ActionScript.
+q87 | İleri Düzey, Ders 87 | 8 | The improved debugger combines the debugging capabilities // already in existence with an ActionScript debugger by allowing
+q88 | İleri Düzey, Ders 88 | 11 | Macromedia Flash MX movies are graphics, text, animation, and // applications for Web sites. They consist primarily of vector
+q89 | İleri Düzey, Ders 89 | 9 | You've probably watched and interacted with Flash movies on // many Web sites. Millions of Web users have received the Flash
+q90 | İleri Düzey, Ders 90 | 7 | Flash documents, which have the .fla filename extension, // contain all the information required to develop, design, and
+q91 | İleri Düzey, Ders 91 | 7 | Using Flash, you can animate objects to make them appear to // move across the Stage and/or change their shape, size, color,
+q92 | İleri Düzey, Ders 92 | 9 | Flash provides movie clips with defined parameters, called // components, to aid in developing rich user experiences in Flash
+q93 | İleri Düzey, Ders 93 | 7 | ActionScript, the scripting language of Macromedia Flash MX, // lets you add interactivity to a movie. ActionScript provides
+q94 | İleri Düzey, Ders 94 | 8 | In Flash, you use the Actions panel to write scripts with // ActionScript. Using the panel in normal editing mode, you build
+q95 | İleri Düzey, Ders 95 | 9 | In normal mode you build scripts by selecting items from the // Actions toolbox, the list on the left side of the Actions
+q96 | İleri Düzey, Ders 96 | 8 | In normal mode you can add, delete, or change the order of // statements in the Script pane; you can also enter parameters
+q97 | İleri Düzey, Ders 97 | 10 | In expert mode you create scripts by entering ActionScript // directly into the Script pane on the right side of the Actions
+q98 | İleri Düzey, Ders 98 | 9 | Like normal mode, expert mode lets you use the buttons above // the Script pane to find and replace text, set and remove
+q99 | İleri Düzey, Ders 99 | 10 | While working in the Actions panel, you can switch between // normal mode and expert mode at any time. When you switch modes,
