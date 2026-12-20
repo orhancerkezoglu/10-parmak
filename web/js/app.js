@@ -168,12 +168,39 @@
       beep(3951, 0.34, 'sine', 0.12 * v, 0.04);
     }
   }
-  function applause() {
+  var alkisEl = null, alkisTimer = null, alkisFade = null;
+  function applauseSynth() {
     var a = audio(); if (!a) return; var t0 = a.currentTime, v = vol();
     for (var i = 0; i < 260; i++) {
       var t = t0 + Math.pow(Math.random(), 0.8) * 2.8;
       var fade = 1 - (t - t0) / 3.2;
       burst(t, 0.03 + Math.random() * 0.03, 900 + Math.random() * 2600, 0.9, (0.14 + Math.random() * 0.18) * v * fade);
+    }
+  }
+  function applause() {
+    try {
+      clearTimeout(alkisTimer); clearInterval(alkisFade);
+      if (alkisEl) { alkisEl.pause(); alkisEl.currentTime = 0; }
+      else alkisEl = new Audio('audio/alkis.mp3');
+      var baseVol = Math.min(1, Math.max(0, vol() * 0.9));
+      alkisEl.volume = baseVol;
+      var p = alkisEl.play();
+      if (p && p.catch) p.catch(function () { applauseSynth(); });
+      alkisTimer = setTimeout(function () {
+        if (!alkisEl) return;
+        var step = 0;
+        alkisFade = setInterval(function () {
+          step++;
+          if (!alkisEl || step >= 10) {
+            clearInterval(alkisFade);
+            if (alkisEl) { alkisEl.pause(); alkisEl.currentTime = 0; }
+            return;
+          }
+          alkisEl.volume = Math.max(0, baseVol * (1 - step / 10));
+        }, 50);
+      }, 3500);
+    } catch (e) {
+      applauseSynth();
     }
   }
   var SND = {

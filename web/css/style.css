@@ -290,6 +290,10 @@ body.fs-small { --linefs: 15px; }
 body.fs-large { --linefs: 19px; }
 body.fs-xlarge { --linefs: 21px; }
 
+/* ---------- geliştirici rozeti (ana ekran sağ alt) ---------- */
+.dev-badge { position: absolute; right: 14px; bottom: 12px; z-index: 2; pointer-events: none; }
+.dev-badge img { display: block; width: 60px; height: auto; }
+
 /* ---------- yazdırma ---------- */
 @media print {
   html, body { overflow: visible; height: auto; background: #fff; }
