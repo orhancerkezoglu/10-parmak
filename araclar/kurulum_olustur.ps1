@@ -27,7 +27,28 @@ $hedef = Join-Path $env:LocalAppData '10Parmak'
 if (-not (Test-Path $hedef)) { New-Item -ItemType Directory -Path $hedef -Force | Out-Null }
 
 Write-Host "10 Parmak kuruluyor: $hedef"
-Expand-Archive -Path $Paket -DestinationPath $hedef -Force
+if (Get-Command Expand-Archive -ErrorAction SilentlyContinue) {
+  Expand-Archive -Path $Paket -DestinationPath $hedef -Force
+} else {
+  try {
+    Add-Type -AssemblyName System.IO.Compression.FileSystem
+    $zip = [System.IO.Compression.ZipFile]::OpenRead($Paket)
+    foreach ($entry in $zip.Entries) {
+      $dest = Join-Path $hedef $entry.FullName
+      if ($entry.FullName.EndsWith('/') -or $entry.FullName.EndsWith('\')) {
+        if (-not (Test-Path $dest)) { New-Item -ItemType Directory -Path $dest -Force | Out-Null }
+      } else {
+        $dir = Split-Path -Parent $dest
+        if (-not (Test-Path $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }
+        [System.IO.Compression.ZipFileExtensions]::ExtractToFile($entry, $dest, $true)
+      }
+    }
+    $zip.Dispose()
+  } catch {
+    $sh = New-Object -ComObject Shell.Application
+    $sh.NameSpace($hedef).CopyHere($sh.NameSpace($Paket).Items(), 16)
+  }
+}
 
 $ws = New-Object -ComObject WScript.Shell
 $desktops = @(

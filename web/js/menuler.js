@@ -410,8 +410,14 @@
     } else verdict = '<div class="verdict ok">' + (r.type === 'test' ? 'Hız testi tamamlandı.' : 'Çalışma tamamlandı.') + '</div>';
     var topKeys = Object.keys(r.errKeys || {}).sort(function (a, b) { return r.errKeys[b] - r.errKeys[a]; }).slice(0, 8);
     var keyHtml = topKeys.length ? '<p style="margin:10px 0 4px">En çok hata yapılan tuşlar:</p><div class="chips">' + topKeys.map(function (k) { return '<span class="chip">' + esc(k === ' ' ? '␣ boşluk' : k === '\n' ? '↵ Enter' : k) + ' × ' + r.errKeys[k] + '</span>'; }).join('') + '</div>' : '';
+    var nLesson = (r.type === 'lesson' && r.key) ? +r.key.slice(1) : 0;
+    var isCheckpoint = (r.type === 'lesson' && r.passed && nLesson >= 3 && nLesson % 3 === 0);
     var aiHtml = '';
-    if (focusKeys.length) {
+    if (isCheckpoint) {
+      aiHtml = '<fieldset style="margin-top:8px;border-color:#10b981"><legend>🎯 3 Derslik Akıllı Pekiştirme (Ders ' + (nLesson - 2) + '–' + nLesson + ')</legend>' +
+        '<p style="margin:3px 0">Tebrikler! 3 dersi tamamladınız. Son 3 derste öğrendiğiniz harfler' + (focusKeys.length ? (' ve zayıf tuşlarınız (<b>' + focusKeys.map(function (k) { return esc(k); }).join(' · ') + '</b>)') : '') + ' için özel pekiştirme dersi hazır.</p>' +
+        '<p style="margin:3px 0;color:#445;font-size:11px">İsterseniz önce bu pekiştirme dersini yapabilir veya doğrudan sonraki derse geçebilirsiniz.</p></fieldset>';
+    } else if (focusKeys.length) {
       var wfTxt = fa.weakFingers.length ? ' (Zayıf parmak: <b>' + fa.weakFingers.slice(0, 2).map(function (x) { return esc(x.name); }).join(', ') + '</b>)' : '';
       aiHtml = '<fieldset style="margin-top:8px"><legend>🧠 Yapay Zeka Zayıf Tuş Analizi</legend>' +
         '<p style="margin:3px 0">Odaklanılması önerilen tuşlar: <b>' + focusKeys.map(function (k) { return esc(k); }).join(' · ') + '</b>' + wfTxt + '</p>' +
@@ -423,12 +429,14 @@
       '<div class="report-index"><span>Başarı indeksi:</span><div class="index-box">' + r.index + '</div><small>Süre ' + APP.fmtTime(r.sec) + '<br>' + r.errors + ' hata / ' + r.keystrokes + ' vuruş</small></div>' +
       verdict + keyHtml + aiHtml;
     var btns = [{ label: '🖨 Yazdır', onClick: function () { window.print(); return false; } }, { label: '↻ Tekrar', onClick: function () { setTimeout(function () { APP.loadExercise(Object.assign({}, lastCfg())); }, 0); } }];
-    if (focusKeys.length) {
+    if (isCheckpoint) {
+      btns.push({ label: '🎯 3 Ders Pekiştirme', cls: 'primary', onClick: function () { setTimeout(function () { startThreeLessonReview(r.key[0], nLesson, focusKeys); }, 0); } });
+    } else if (focusKeys.length) {
       btns.push({ label: '🧠 Zayıf tuşları geliştir', cls: (r.type === 'lesson' && r.passed) ? '' : 'primary', onClick: function () { setTimeout(function () { startDrill(focusKeys); }, 0); } });
     }
     if (r.type === 'lesson' && r.passed) {
       var nf = r.key[0], nn = +r.key.slice(1) + 1;
-      if (nn <= 99) btns.push({ label: '▶ Sonraki derse geç', cls: 'primary', onClick: function () { setTimeout(function () { APP.loadLesson(nn, nf); }, 0); } });
+      if (nn <= 99) btns.push({ label: '▶ Sonraki derse geç', cls: isCheckpoint ? '' : 'primary', onClick: function () { setTimeout(function () { APP.loadLesson(nn, nf); }, 0); } });
       else btns.push({ label: '✓ Tamam', cls: 'primary' });
     } else if (!focusKeys.length) btns.push({ label: '✓ Tamam', cls: 'primary' });
     else btns.push({ label: 'Kapat' });
@@ -535,64 +543,163 @@
     return Object.keys(u.keyStats).filter(function (k) { var s = u.keyStats[k]; return k !== '\n' && k !== ' ' && s.hit >= 5 && s.err > 0; })
       .sort(function (a, b) { var A = u.keyStats[a], B = u.keyStats[b]; return B.err / B.hit - A.err / A.hit; }).slice(0, n || 5);
   }
+  function startThreeLessonReview(f, endN, priorityKeys) {
+    var u = APP.user();
+    var fa = APP.fingerAnalysis ? APP.fingerAnalysis(u) : { weakFingers: [], weakKeys: [], confusedPairs: [] };
+    var known = {}, recentChars = {}, recentTokens = [];
+    for (var i = 1; i <= endN; i++) {
+      var ls = APP.lesson(f, i);
+      if (!ls) continue;
+      ls.l.forEach(function (line) {
+        for (var j = 0; j < line.length; j++) {
+          var ch = line[j];
+          if (ch !== ' ') known[ch] = 1;
+          if (i >= endN - 2 && ch !== ' ') recentChars[ch] = (recentChars[ch] || 0) + 1;
+        }
+        if (i >= endN - 2) {
+          line.split(/\s+/).forEach(function (tok) { if (tok) recentTokens.push(tok); });
+        }
+      });
+    }
+    var weak = [];
+    (priorityKeys || []).forEach(function (k) { if (k && k !== ' ' && k !== '\n' && weak.length < 5 && weak.indexOf(k) < 0) weak.push(k); });
+    fa.weakKeys.forEach(function (x) { if (weak.length < 5 && weak.indexOf(x.ch) < 0) weak.push(x.ch); });
+    var coreChars = Object.keys(recentChars).sort(function (a, b) { return recentChars[b] - recentChars[a]; }).slice(0, 6);
+    var focus = weak.concat(coreChars).filter(function (v, idx, arr) { return arr.indexOf(v) === idx; }).slice(0, 6);
+    var lines = [];
+    // Aşama 1: Son 3 dersin ana harfleri + zayıf tuş kombinasyonları
+    for (var r = 0; r < 3; r++) {
+      var base = coreChars[(r * 2) % Math.max(1, coreChars.length)] || 'a';
+      lines.push(focus.slice(0, 4).map(function (c) { return c + c + ' ' + base + c + base + c; }).join(' '));
+    }
+    // Aşama 2: Son 3 dersten gelen hece/kelime parçaları (zayıf tuş içerenler öncelikli)
+    var tokScored = recentTokens.filter(function (v, idx, arr) { return arr.indexOf(v) === idx; }).map(function (tok) {
+      var tl = tok.toLocaleLowerCase('tr'), sc = 1;
+      weak.forEach(function (c, idx) { if (tl.indexOf(c.toLocaleLowerCase('tr')) >= 0) sc += (6 - idx); });
+      return { t: tok, sc: sc };
+    }).sort(function (a, b) { return b.sc - a.sc; }).slice(0, 48).map(function (x) { return x.t; });
+    lines = lines.concat(wrapText(shuffled(tokScored).join(' '), 54).slice(0, 4));
+    // Aşama 3: Yalnızca 1..endN aralığında öğrenilmiş harflerden oluşan kelimeler (zayıf tuş ağırlıklı)
+    var words = {};
+    Object.keys(window.DERSLER).forEach(function (k) {
+      window.DERSLER[k].l.forEach(function (line) {
+        line.split(/\s+/).forEach(function (w) {
+          w = w.replace(/^[^\wçğıöşüÇĞİÖŞÜ]+|[^\wçğıöşüÇĞİÖŞÜ]+$/g, '');
+          if (w.length < 2) return;
+          for (var c = 0; c < w.length; c++) if (!known[w[c]]) return;
+          words[w] = 1;
+        });
+      });
+    });
+    var wPool = Object.keys(words).map(function (w) {
+      var wl = w.toLocaleLowerCase('tr'), sc = 1;
+      weak.forEach(function (c, idx) { if (wl.indexOf(c.toLocaleLowerCase('tr')) >= 0) sc += (6 - idx); });
+      return { w: w, sc: sc };
+    }).sort(function (a, b) { return b.sc - a.sc; }).slice(0, 60).map(function (x) { return x.w; });
+    if (wPool.length >= 6) lines = lines.concat(wrapText(shuffled(wPool).join(' '), 54).slice(0, 3));
+
+    var wLabel = weak.length ? (' · Zayıf: ' + weak.join(' ')) : '';
+    APP.loadExercise({ mode: 'drill', title: '🎯 ' + (endN - 2) + '–' + endN + '. Ders Pekiştirme' + wLabel, lines: lines });
+  }
+
   function startDrill(priorityKeys) {
     var u = APP.user(), f = APP.fam(u.layout);
     var fa = APP.fingerAnalysis ? APP.fingerAnalysis(u) : { weakFingers: [], weakKeys: [], confusedPairs: [] };
     var weakF = fa.weakFingers.slice(0, 3);
+
+    // Kullanıcının ulaştığı en yüksek derse kadar öğrendiği tuş havuzunu çıkar
+    var maxN = u.last[f] || 1;
+    Object.keys(u.progress || {}).forEach(function (k) {
+      if (k[0] === f) maxN = Math.max(maxN, +k.slice(1) || 1);
+    });
+    var known = { ' ': 1 }, hasUpper = false;
+    for (var ln = 1; ln <= maxN; ln++) {
+      var lobj = APP.lesson(f, ln);
+      if (!lobj) continue;
+      lobj.l.forEach(function (line) {
+        for (var j = 0; j < line.length; j++) {
+          var ch = line[j];
+          known[ch] = 1;
+          if (ch !== ch.toLocaleLowerCase('tr')) hasUpper = true;
+        }
+      });
+    }
+    var onlyKnown = function (str) {
+      for (var j = 0; j < str.length; j++) if (!known[str[j]]) return false;
+      return true;
+    };
+
     var weak = [];
     if (Array.isArray(priorityKeys)) {
       priorityKeys.forEach(function (k) {
-        if (k && k !== ' ' && k !== '\n' && weak.length < 6 && weak.indexOf(k) < 0) weak.push(k);
+        if (k && k !== ' ' && k !== '\n' && known[k] && weak.length < 6 && weak.indexOf(k) < 0) weak.push(k);
       });
     }
-    fa.weakKeys.forEach(function (x) { if (weak.length < 6 && weak.indexOf(x.ch) < 0) weak.push(x.ch); });
+    fa.weakKeys.forEach(function (x) { if (known[x.ch] && weak.length < 6 && weak.indexOf(x.ch) < 0) weak.push(x.ch); });
     if (weak.length < 6) {
-      weakKeys(u, 6).forEach(function (k) { if (weak.length < 6 && weak.indexOf(k) < 0) weak.push(k); });
+      weakKeys(u, 6).forEach(function (k) { if (known[k] && weak.length < 6 && weak.indexOf(k) < 0) weak.push(k); });
     }
     if (!weak.length) {
-      // Henüz veri yoksa tüm parmakları ölçen akıllı tanı dersi başlat
-      var diag = f === 'f'
-        ? ['auie ütkm aui eüt kmly şxöç vczs', 'Fırat güneş ılık orta dağlar rüzgar nehir.', 'Hakim, şehir, şemsiye, özgür, güzel, çiçek.', '12345 67890 %45 (2026) "Merhaba!" dedi.']
-        : ['asdf jklş asdf jklş qwer tyuı opğü zxcv bnmöç', 'Ahmet güzel şemsiye çiçek özgürlük rüzgar.', 'Kısa süre içinde büyük başarılar elde ettik.', '12345 67890 %45 (2026) "Merhaba!" dedi.'];
-      APP.loadExercise({ mode: 'drill', title: '🧠 Akıllı Parmak Tanı Dersi (Veri Toplama)', lines: diag });
-      APP.toast('Henüz yeterli hata/hız verisi olmadığı için parmak tanı dersi yüklendi.', 3500);
+      // Henüz veri yoksa yalnızca öğrenilen tuşlarla tanı dersi başlat
+      var kList = Object.keys(known).filter(function (c) { return c !== ' ' && c === c.toLocaleLowerCase('tr'); });
+      var diag = [];
+      for (var dIdx = 0; dIdx < 4; dIdx++) {
+        var row = [];
+        for (var w = 0; w < 6; w++) {
+          var c1 = kList[(dIdx * 3 + w) % kList.length] || 'a';
+          var c2 = kList[(dIdx * 3 + w + 1) % kList.length] || 'k';
+          row.push(c1 + c2 + c1 + c2);
+        }
+        diag.push(row.join(' '));
+      }
+      APP.loadExercise({ mode: 'drill', title: '🧠 Akıllı Parmak Tanı Dersi (Öğrenilen Tuşlar)', lines: diag });
+      APP.toast('Henüz yeterli hata/hız verisi olmadığı için öğrendiğiniz tuşlarla tanı dersi yüklendi.', 3500);
       return;
     }
+
     var words = {}, sentencePool = [];
     Object.keys(window.DERSLER).forEach(function (k) {
       var isSent = +k.slice(1) >= 50;
       window.DERSLER[k].l.forEach(function (line) {
-        if (isSent && line.length >= 24 && line.length <= 72) sentencePool.push(line);
+        if (isSent && line.length >= 24 && line.length <= 72 && onlyKnown(line)) sentencePool.push(line);
         line.split(/\s+/).forEach(function (w) {
           w = w.replace(/^[^\wçğıöşüÇĞİÖŞÜ]+|[^\wçğıöşüÇĞİÖŞÜ]+$/g, '');
-          if (w.length >= 2) words[w] = 1;
+          if (w.length >= 2 && onlyKnown(w)) words[w] = 1;
         });
       });
     });
     if (window.EK_DERSLER) {
       window.EK_DERSLER.forEach(function (d) {
         d.l.forEach(function (line) {
-          if (line.length >= 24 && line.length <= 72) sentencePool.push(line);
+          if (line.length >= 24 && line.length <= 72 && onlyKnown(line)) sentencePool.push(line);
           line.split(/\s+/).forEach(function (w) {
             w = w.replace(/^[^\wçğıöşüÇĞİÖŞÜ]+|[^\wçğıöşüÇĞİÖŞÜ]+$/g, '');
-            if (w.length >= 2) words[w] = 1;
+            if (w.length >= 2 && onlyKnown(w)) words[w] = 1;
           });
         });
       });
     }
-    var anchor = f === 'f' ? ['a', 'k', 'e', 'm', 'i', 'l'] : ['a', 's', 'd', 'f', 'j', 'k'];
+    var anchorRaw = f === 'f' ? ['a', 'k', 'e', 'm', 'i', 'l'] : ['a', 's', 'd', 'f', 'j', 'k', 'l'];
+    var anchor = anchorRaw.filter(function (c) { return known[c]; });
+    if (!anchor.length) anchor = [weak[0]];
     var lines = [];
-    // Aşama 1: Zayıf tuşlar + temel sıra çapa tuşları ile kas hafızası
-    for (var i = 0; i < 2; i++) {
+    // Aşama 1: Zayıf tuşlar + öğrenilmiş çapa tuşları ile kas hafızası
+    for (var i = 0; i < 3; i++) {
       lines.push(weak.slice(0, 4).map(function (c, idx) {
         var anc = anchor[(idx + i) % anchor.length];
         return c + c + c + ' ' + anc + c + anc + c + ' ' + c + anc + c;
       }).join(' '));
     }
-    // Aşama 2: Karışan tuş çiftleri ve Shift (büyük harf) geçişleri
-    var conf = (fa.confusedPairs || []).slice(0, 4).map(function (x) { var a = x.pair.split('→'); return a[0] + a[1] + ' ' + a[1] + a[0]; });
-    lines.push(weak.map(function (c) { return c.toLocaleUpperCase('tr') + c + c; }).join(' ') + (conf.length ? ' ' + conf.join(' ') : ''));
-    // Aşama 3: Zayıf tuşları yoğun içeren Türkçe kelimeler (puanlanmış seçim)
+    // Aşama 2: Yalnızca öğrenilmiş karışan tuş çiftleri (büyük harf öğrenildiyse Shift dahil)
+    var conf = (fa.confusedPairs || []).filter(function (x) {
+      var a = x.pair.split('→'); return a[0] && a[1] && known[a[0]] && known[a[1]];
+    }).slice(0, 4).map(function (x) { var a = x.pair.split('→'); return a[0] + a[1] + ' ' + a[1] + a[0]; });
+    if (hasUpper) {
+      lines.push(weak.map(function (c) { var uC = c.toLocaleUpperCase('tr'); return (known[uC] ? uC : c) + c + c; }).join(' ') + (conf.length ? ' ' + conf.join(' ') : ''));
+    } else if (conf.length) {
+      lines.push(conf.join(' ') + ' ' + weak.map(function (c) { return c + anchor[0] + c; }).join(' '));
+    }
+    // Aşama 3: Yalnızca öğrenilmiş harflerden oluşan Türkçe kelimeler
     var pool = Object.keys(words).map(function (w) {
       var wl = w.toLocaleLowerCase('tr'), sc = 0;
       weak.forEach(function (c, idx) {
@@ -603,7 +710,7 @@
     }).filter(function (x) { return x.sc > 0; }).sort(function (a, b) { return b.sc - a.sc; }).slice(0, 140).map(function (x) { return x.w; });
     pool = shuffled(pool);
     lines = lines.concat(wrapText(pool.join(' '), 56).slice(0, 6));
-    // Aşama 4: Zayıf tuşları yoğun içeren anlamlı Türkçe cümleler (bağlamsal akıcılık)
+    // Aşama 4: Yalnızca öğrenilmiş harflerden oluşan cümleler (varsa)
     var sentScored = sentencePool.map(function (s) {
       var sl = s.toLocaleLowerCase('tr'), sc = 0;
       weak.forEach(function (c, idx) {
@@ -616,7 +723,7 @@
     lines = lines.concat(pickedSent);
 
     var fInfo = weakF.length ? (' [' + weakF.map(function (x) { return x.name; }).join(', ') + ']') : '';
-    APP.loadExercise({ mode: 'drill', title: '🧠 YZ Zayıf Tuş Dersi' + fInfo + ': ' + weak.join(' '), lines: lines });
+    APP.loadExercise({ mode: 'drill', title: '🧠 YZ Zayıf Tuş Dersi (1–' + maxN + '. Ders)' + fInfo + ': ' + weak.join(' '), lines: lines });
   }
 
   // ------------------------------------------------------------------ istatistik
@@ -762,8 +869,27 @@
     var u = APP.user(), p = u.prefs, db = APP.db(), st = db.settings;
     var sel = function (id, opts, v) { return '<select id="' + id + '">' + opts.map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === v ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select>'; };
     var chk = function (id, l, v) { return '<label class="check"><input type="checkbox" id="' + id + '"' + (v ? ' checked' : '') + '> ' + l + '</label>'; };
+    var kbOpts = [['obsidian', 'Obsidyen (MX Keys S)'], ['silver', 'Gümüş'], ['navy', 'Gece Mavisi'], ['emerald', 'Zümrüt'], ['cream', 'Klasik Krem']];
+    if (p.kbColor && /^#/.test(p.kbColor)) kbOpts.push([p.kbColor, 'Özel (' + p.kbColor + ')']);
     var body = '<div class="form-grid"><fieldset><legend>Görünüm</legend>' +
       '<div class="form-row"><label>Tema</label>' + sel('pf-theme', [['light', 'Açık (klasik mavi-gri)'], ['dark', 'Koyu']], p.theme) + '</div>' +
+      '<div class="form-row"><label>Klavye rengi</label>' + sel('pf-kbc', kbOpts, p.kbColor || 'obsidian') + '</div>' +
+      '<div class="form-row"><label>Yazı tipi</label>' + sel('pf-ff', [
+        ['consolas', 'Consolas (Modern & Net)'],
+        ['cascadia', 'Cascadia Mono (Yazılımcı)'],
+        ['courier', 'Courier New (Klasik Daktilo)'],
+        ['lucida', 'Lucida Console'],
+        ['segoe', 'Segoe UI (Modern Düz)'],
+        ['calibri', 'Calibri (Yumuşak & Akıcı)'],
+        ['cambria', 'Cambria (Zarif Kitap)'],
+        ['candara', 'Candara (Modern İnce)'],
+        ['corbel', 'Corbel (Temiz & Ferah)'],
+        ['georgia', 'Georgia (Sanatsal Serif)'],
+        ['palatino', 'Palatino Linotype (Klasik)'],
+        ['tahoma', 'Tahoma (Keskin Ekran)'],
+        ['trebuchet', 'Trebuchet MS (Dinamik)'],
+        ['verdana', 'Verdana (Geniş & Kolay Okunan)']
+      ], p.fontFamily || 'consolas') + '</div>' +
       '<div class="form-row"><label>Yazı boyutu</label>' + sel('pf-fs', [['small', 'Küçük'], ['normal', 'Normal'], ['large', 'Büyük'], ['xlarge', 'Çok büyük']], p.fontSize) + '</div>' +
       chk('pf-hands', 'Elleri göster', p.hands) + chk('pf-kb', 'Klavyeyi göster', p.keyboard) + '</fieldset>' +
       '<fieldset><legend>Ses</legend>' + chk('pf-ks', 'Tuş sesi', p.keySound) + chk('pf-es', 'Hata sesi', p.errSound) + chk('pf-ds', 'Ders sonu sesi', p.doneSound) + chk('pf-ap', 'Başarıda alkış ve “Tebrikler!”', p.applause !== false) +
@@ -778,7 +904,7 @@
       '<div class="form-grid"><div class="form-row"><label>Geçme barajı: doğruluk %</label><input type="number" id="pf-acc" min="50" max="100" value="' + st.passAcc + '"></div>' +
       '<div class="form-row"><label>Net hız barajı (Acemi / Orta / İleri)</label><div style="display:flex;gap:6px"><input type="number" id="pf-n1" min="10" max="500" value="' + st.passNet.acemi + '" style="width:33%"><input type="number" id="pf-n2" min="10" max="500" value="' + st.passNet.orta + '" style="width:33%"><input type="number" id="pf-n3" min="10" max="500" value="' + st.passNet.ileri + '" style="width:33%"></div></div></div></fieldset>';
     function applyAll() {
-      p.theme = $('#pf-theme').value; p.fontSize = $('#pf-fs').value; p.hands = $('#pf-hands').checked; p.keyboard = $('#pf-kb').checked;
+      p.theme = $('#pf-theme').value; p.kbColor = $('#pf-kbc').value; p.fontFamily = $('#pf-ff').value; p.fontSize = $('#pf-fs').value; p.hands = $('#pf-hands').checked; p.keyboard = $('#pf-kb').checked;
       p.keySound = $('#pf-ks').checked; p.errSound = $('#pf-es').checked; p.doneSound = $('#pf-ds').checked; p.applause = $('#pf-ap').checked; p.soundProfile = $('#pf-sp').value; p.volume = +$('#pf-vol').value; p.countdown = $('#pf-cd').checked;
       var sym = $('input[name=pf-sym]:checked'); if (sym) p.symbol = sym.value;
       var newSt = { fullscreenStart: $('#pf-fsstart').checked, lessonLock: $('#pf-lock').checked, passAcc: clamp(+$('#pf-acc').value, 50, 100, 90),
@@ -1002,10 +1128,16 @@
   function bind() {
     $('#splash-go').addEventListener('click', function () {
       APP.audio();
+      if (APP.stopSplashMusic) APP.stopSplashMusic();
       if (APP.db().settings.fullscreenStart && !document.fullscreenElement) toggleFullscreen();
       deleting = false; renderUsers(); APP.show('screen-users');
     });
-    $('#screen-splash').addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') $('#splash-go').click(); });
+    var kickSplashAudio = function () {
+      if ($('#screen-splash').classList.contains('active') && APP.startSplashMusic) APP.startSplashMusic();
+    };
+    $('#screen-splash').addEventListener('pointerdown', kickSplashAudio, { once: true });
+    $('#screen-splash').addEventListener('mousemove', kickSplashAudio, { once: true });
+    $('#screen-splash').addEventListener('keydown', function (e) { kickSplashAudio(); if (e.key === 'Enter' || e.key === ' ') $('#splash-go').click(); });
     $('#modal-x').addEventListener('click', function () { closeModal(true); });
     $('#modal-root').addEventListener('mousedown', function (e) { if (e.target === e.currentTarget) closeModal(true); });
     $('#user-del-cancel').addEventListener('click', function () { deleting = false; renderUsers(); });
@@ -1014,6 +1146,14 @@
       'user-del': function () { if (!APP.db().users.length) return; deleting = !deleting; renderUsers(); },
       teacher: teacherEntry, backup: backupDialog, fullscreen: toggleFullscreen, help: helpDialog,
       open: openLessonDialog, speedtest: speedTestDialog, custom: customDialog, stats: function () { statsDialog(); }, prefs: prefsDialog,
+      'next-lesson': function () {
+        var u = APP.user(); if (!u) return;
+        var s = APP.session(), f = APP.fam(u.layout);
+        if (s && (s.state === 'running' || s.state === 'paused' || s.state === 'countdown')) APP.stopRun(true);
+        var curN = (s && s.mode === 'lesson' && s.n) ? s.n : (u.last[f] || 1);
+        if (curN >= 99) { APP.toast('Zaten son derstesiniz (Ders 99).'); return; }
+        APP.loadLesson(curN + 1, f);
+      },
       logoff: function () {
         var s = APP.session(); if (s && (s.state === 'running' || s.state === 'paused')) APP.stopRun(false);
         APP.db().activeUserId = null; APP.save(); APP.applyPrefs(null); deleting = false; renderUsers(); APP.show('screen-users');
@@ -1021,6 +1161,39 @@
       exit: exitApp
     };
     $$('[data-act]').forEach(function (b) { b.addEventListener('click', function () { var f = acts[b.getAttribute('data-act')]; if (f) f(); }); });
+    var setKbCol = function (val) {
+      var u = APP.user(); if (u) { u.prefs.kbColor = val; APP.save(); }
+      if (APP.applyKeyboardColor) APP.applyKeyboardColor(val);
+    };
+    $$('#kb-colors .kbc').forEach(function (b) {
+      b.addEventListener('click', function () { setKbCol(b.getAttribute('data-kbc')); });
+    });
+    var cp = $('#kb-color-pick');
+    if (cp) {
+      cp.addEventListener('input', function () { setKbCol(cp.value); });
+      cp.addEventListener('change', function () { setKbCol(cp.value); });
+    }
+    var dbadge = $('#dev-badge');
+    if (dbadge) {
+      dbadge.addEventListener('click', function () {
+        var mail = 'sabribeyaz@gmail.com';
+        modal({
+          title: 'Tasarım & Geliştirme — Dr. Jivago',
+          body: '<p style="margin:6px 0">İletişim ve geri bildirim için e-posta adresi:</p>' +
+            '<p style="margin:8px 0;padding:8px 10px;background:rgba(255,255,255,.75);border:1px solid #8a99ad;border-radius:6px;text-align:center;font-size:15px;font-weight:bold;user-select:all">' + mail + '</p>',
+          buttons: [
+            { label: '📋 Kopyala', onClick: function () {
+              if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(mail);
+              APP.toast('Kopyalandı: ' + mail);
+              return false;
+            } },
+            { label: '✉ Mail Gönder', onClick: function () { window.location.href = 'mailto:' + mail; return false; } },
+            { label: '✓ Kapat', cls: 'primary' }
+          ],
+          focus: false
+        });
+      });
+    }
   }
 
   // ------------------------------------------------------------------ açılış
@@ -1029,5 +1202,6 @@
     bind();
     APP.applyPrefs(null);
     APP.show('screen-splash');
+    if (APP.startSplashMusic) APP.startSplashMusic();
   });
 })();

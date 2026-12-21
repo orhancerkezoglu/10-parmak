@@ -27,7 +27,7 @@
   function defaultDB() {
     return {
       version: 1,
-      settings: { fullscreenStart: false, teacherPin: null, lessonLock: true, passAcc: 90, passNet: { acemi: 60, orta: 100, ileri: 120 } },
+      settings: { fullscreenStart: false, teacherPin: null, lessonLock: false, passAcc: 90, passNet: { acemi: 60, orta: 100, ileri: 120 } },
       users: [], activeUserId: null
     };
   }
@@ -37,7 +37,7 @@
       name: name, pin: pin || null, created: Date.now(), lastActive: null,
       layout: layout || 'q1', layoutChosen: !!layout, last: { f: 1, q: 1 },
       options: { mask: false, nobs: true, block: false, show: false },
-      prefs: { theme: 'light', fontSize: 'normal', hands: true, keyboard: true, countdown: true, keySound: true, errSound: true, doneSound: true, applause: true, volume: 100, symbol: '♦', soundProfile: 'daktilo' },
+      prefs: { theme: 'light', kbColor: 'obsidian', fontFamily: 'consolas', fontSize: 'normal', hands: true, keyboard: true, countdown: true, keySound: true, errSound: true, doneSound: true, applause: true, volume: 100, symbol: '♦', soundProfile: 'daktilo' },
       results: [], progress: {}, keyStats: {}, confusion: {}, customTexts: []
     };
   }
@@ -58,6 +58,7 @@
     if (!DB || !Array.isArray(DB.users)) DB = defaultDB();
     var d = defaultDB();
     DB.settings = Object.assign({}, d.settings, DB.settings);
+    if (!DB.settings.teacherPin && DB.settings.lessonLockV !== 2) { DB.settings.lessonLock = false; DB.settings.lessonLockV = 2; }
     DB.settings.passNet = Object.assign({}, d.settings.passNet, DB.settings.passNet);
     DB.users.forEach(fixUser);
   }
@@ -140,32 +141,26 @@
   }
   // tuş sesi profilleri: daktilo (varsayılan), mekanik, yumuşak
   function keyClick(strong) {
-    var a = audio(); if (!a) return; var t = a.currentTime, v = vol();
+    var a = audio(); if (!a) return; var t = a.currentTime, v = vol() * 0.65;
     var u = APP.user(), prof = (u && u.prefs && u.prefs.soundProfile) || 'daktilo';
+    var jit = 0.90 + Math.random() * 0.20;
     if (prof === 'yumusak') {
-      burst(t, 0.015, 1600 + Math.random() * 400, 1.4, (strong ? 0.35 : 0.25) * v);
-      if (strong) beep(1975, 0.25, 'sine', 0.10 * v, 0.03);
+      // Doğal, tok makaslı tuş (MX Keys / laptop klavyesi)
+      burst(t, 0.014, 340 * jit, 0.85, (strong ? 0.55 : 0.40) * v);
+      burst(t + 0.004, 0.010, 980 * jit, 1.0, (strong ? 0.25 : 0.16) * v);
       return;
     }
     if (prof === 'mekanik') {
-      burst(t, 0.018, 3200 + Math.random() * 700, 1.4, (strong ? 0.8 : 0.6) * v);
-      burst(t + 0.003, 0.04, 380 + Math.random() * 70, 2.4, (strong ? 0.6 : 0.4) * v);
+      burst(t, 0.016, 1900 * jit, 1.1, (strong ? 0.72 : 0.52) * v);
+      burst(t + 0.004, 0.030, 320 * jit, 1.6, (strong ? 0.65 : 0.45) * v);
       return;
     }
-    // daktilo
-    burst(t, 0.022, 2400 + Math.random() * 700, 2.2, (strong ? 1.0 : 0.85) * v);
-    burst(t + 0.001, 0.014, 4800 + Math.random() * 1100, 1.4, (strong ? 0.8 : 0.65) * v);
-    var o = a.createOscillator(), g = a.createGain();
-    o.type = 'triangle';
-    o.frequency.setValueAtTime(strong ? 180 : 220 + Math.random() * 40, t);
-    o.frequency.exponentialRampToValueAtTime(75, t + 0.04);
-    g.gain.setValueAtTime((strong ? 0.45 : 0.35) * v, t);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.045);
-    o.connect(g); g.connect(outNode(a)); o.start(t); o.stop(t + 0.05);
+    // Doğal sıcak klavye / yumuşatılmış klasik daktilo (tiz metalik bip yok)
+    burst(t, 0.018, 280 * jit, 0.95, (strong ? 0.85 : 0.62) * v); // tok gövde basışı
+    burst(t + 0.003, 0.011, 1150 * jit, 1.0, (strong ? 0.36 : 0.24) * v); // doğal tuş yüzeyi dokunuşu
     if (strong) {
-      burst(t + 0.03, 0.09, 1100, 1.1, 0.4 * v);
-      beep(2637, 0.42, 'sine', 0.22 * v, 0.04);
-      beep(3951, 0.34, 'sine', 0.12 * v, 0.04);
+      // Enter / satır sonu: çift tok dokunuş, dijital bip yok
+      burst(t + 0.022, 0.020, 420, 1.1, 0.45 * v);
     }
   }
   var alkisEl = null, alkisTimer = null, alkisFade = null;
@@ -228,6 +223,59 @@
   APP.celebrate = celebrate;
   APP.SND = SND; APP.audio = audio;
 
+  // Açılış müziği (Nothing Else Matters — sıcak akustik gitar/arp)
+  var spGain = null, spTimers = [], spPlaying = false;
+  function stopSplashMusic() {
+    spPlaying = false;
+    spTimers.forEach(function (t) { clearTimeout(t); clearInterval(t); });
+    spTimers = [];
+    if (spGain && actx) {
+      var t = actx.currentTime;
+      try {
+        spGain.gain.cancelScheduledValues(t);
+        spGain.gain.setValueAtTime(spGain.gain.value, t);
+        spGain.gain.exponentialRampToValueAtTime(0.0001, t + 1.1);
+      } catch (e) {}
+    }
+  }
+  function startSplashMusic() {
+    var notes = window.ACILIS_NOTALARI;
+    if (!notes || !notes.length || spPlaying) return;
+    var a = audio(); if (!a) return;
+    spPlaying = true;
+    spGain = a.createGain();
+    spGain.gain.setValueAtTime(0.0001, a.currentTime);
+    spGain.gain.linearRampToValueAtTime(0.85, a.currentTime + 0.8);
+    spGain.connect(outNode(a));
+    function playPass() {
+      if (!spPlaying) return;
+      var t0 = a.currentTime + 0.05;
+      notes.forEach(function (n) {
+        var dt = n[0], m = n[1], dur = Math.max(0.45, n[2] * 1.45), vel = n[3] || 0.7;
+        var tid = setTimeout(function () {
+          if (!spPlaying || !spGain) return;
+          var t = a.currentTime, f0 = 440 * Math.pow(2, (m - 69) / 12);
+          var o1 = a.createOscillator(), o2 = a.createOscillator(), g = a.createGain(), g2 = a.createGain(), lp = a.createBiquadFilter();
+          o1.type = 'triangle'; o1.frequency.setValueAtTime(f0, t);
+          o2.type = 'sine'; o2.frequency.setValueAtTime(f0 * 2, t);
+          lp.type = 'lowpass'; lp.frequency.setValueAtTime(Math.min(3200, f0 * 5), t);
+          lp.frequency.exponentialRampToValueAtTime(Math.max(360, f0 * 1.5), t + dur);
+          g.gain.setValueAtTime(0.0001, t);
+          g.gain.linearRampToValueAtTime(0.055 * vel, t + 0.015);
+          g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+          g2.gain.value = 0.28;
+          o1.connect(lp); o2.connect(g2); g2.connect(lp); lp.connect(g); g.connect(spGain);
+          o1.start(t); o2.start(t); o1.stop(t + dur + 0.05); o2.stop(t + dur + 0.05);
+        }, Math.max(0, Math.round(dt * 1000)));
+        spTimers.push(tid);
+      });
+    }
+    playPass();
+    spTimers.push(setInterval(playPass, 46000));
+  }
+  APP.startSplashMusic = startSplashMusic;
+  APP.stopSplashMusic = stopSplashMusic;
+
   // ------------------------------------------------------------------ ekranlar
   function show(id) {
     $$('.screen').forEach(function (s) { s.classList.toggle('active', s.id === id); });
@@ -235,14 +283,84 @@
   }
   APP.show = show;
 
+  var KB_PRESETS = {
+    obsidian: '#24272e',
+    silver: '#dfe4ec',
+    navy: '#1c2e4a',
+    emerald: '#1a3a2c',
+    cream: '#f3f2d2'
+  };
+  function hexToRgb(h) {
+    var m = /^#?([0-9a-f]{6})$/i.exec(h || '');
+    if (!m) return [36, 39, 46];
+    var n = parseInt(m[1], 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+  function mixRgb(c, d) {
+    return 'rgb(' + Math.max(0, Math.min(255, Math.round(c[0] + d))) + ',' +
+      Math.max(0, Math.min(255, Math.round(c[1] + d))) + ',' +
+      Math.max(0, Math.min(255, Math.round(c[2] + d))) + ')';
+  }
+  function applyKeyboardColor(val) {
+    var area = $('.kb-area'); if (!area) return;
+    var key = val || 'obsidian';
+    var hex = KB_PRESETS[key] || (/^#[0-9a-f]{6}$/i.test(key) ? key : KB_PRESETS.obsidian);
+    var rgb = hexToRgb(hex);
+    var lum = (0.299 * rgb[0] + 0.587 * rgb[1] + 0.114 * rgb[2]) / 255;
+    var isLight = lum > 0.58;
+    var s = area.style;
+    if (isLight) {
+      s.setProperty('--kb-bg', 'linear-gradient(180deg, ' + mixRgb(rgb, 10) + ' 0%, ' + mixRgb(rgb, -12) + ' 100%)');
+      s.setProperty('--kb-border', mixRgb(rgb, -55));
+      s.setProperty('--kb-key', 'linear-gradient(180deg, ' + mixRgb(rgb, 18) + ' 0%, ' + mixRgb(rgb, -4) + ' 100%)');
+      s.setProperty('--kb-key-border', mixRgb(rgb, -48));
+      s.setProperty('--kb-key-hi', 'rgba(255,255,255,.75)');
+      s.setProperty('--kb-dish', 'radial-gradient(ellipse at 50% 48%, rgba(0,0,0,.07) 0%, rgba(0,0,0,.02) 60%, rgba(255,255,255,.35) 100%)');
+      s.setProperty('--kb-fg', '#111827');
+      s.setProperty('--kb-fg-shadow', 'none');
+      s.setProperty('--kb-meta', '#1f2937');
+    } else {
+      s.setProperty('--kb-bg', 'linear-gradient(180deg, ' + mixRgb(rgb, 16) + ' 0%, ' + mixRgb(rgb, -4) + ' 100%)');
+      s.setProperty('--kb-border', mixRgb(rgb, 48));
+      s.setProperty('--kb-key', 'linear-gradient(180deg, ' + mixRgb(rgb, 2) + ' 0%, ' + mixRgb(rgb, -14) + ' 100%)');
+      s.setProperty('--kb-key-border', mixRgb(rgb, 34));
+      s.setProperty('--kb-key-hi', 'rgba(255,255,255,.12)');
+      s.setProperty('--kb-dish', 'radial-gradient(ellipse at 50% 48%, rgba(0,0,0,.38) 0%, rgba(0,0,0,.14) 58%, rgba(255,255,255,.04) 100%)');
+      s.setProperty('--kb-fg', '#f4f7fc');
+      s.setProperty('--kb-fg-shadow', '0 1px 1px rgba(0,0,0,.55)');
+      s.setProperty('--kb-meta', '#d2dae6');
+    }
+    $$('#kb-colors .kbc').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-kbc') === key); });
+    var cp = $('#kb-color-pick'); if (cp) cp.value = hex;
+  }
+  APP.applyKeyboardColor = applyKeyboardColor;
+
+  var FONT_MAP = {
+    consolas: '"Consolas", "Cascadia Mono", "Courier New", monospace',
+    cascadia: '"Cascadia Mono", "Consolas", monospace',
+    courier: '"Courier New", Courier, monospace',
+    lucida: '"Lucida Console", Monaco, monospace',
+    segoe: '"Segoe UI", Tahoma, sans-serif',
+    calibri: '"Calibri", "Segoe UI", sans-serif',
+    cambria: '"Cambria", Georgia, serif',
+    candara: '"Candara", "Segoe UI", sans-serif',
+    corbel: '"Corbel", "Segoe UI", sans-serif',
+    georgia: 'Georgia, "Times New Roman", serif',
+    palatino: '"Palatino Linotype", "Book Antiqua", serif',
+    tahoma: 'Tahoma, Verdana, sans-serif',
+    trebuchet: '"Trebuchet MS", Tahoma, sans-serif',
+    verdana: 'Verdana, Geneva, sans-serif'
+  };
   function applyPrefs(u) {
     var b = document.body;
-    var p = u ? u.prefs : { theme: 'light', fontSize: 'normal', hands: true, keyboard: true };
+    var p = u ? u.prefs : { theme: 'light', kbColor: 'obsidian', fontFamily: 'consolas', fontSize: 'normal', hands: true, keyboard: true };
     b.classList.toggle('dark', p.theme === 'dark');
     b.classList.remove('fs-small', 'fs-large', 'fs-xlarge');
     if (p.fontSize && p.fontSize !== 'normal') b.classList.add('fs-' + p.fontSize);
+    document.documentElement.style.setProperty('--mono', FONT_MAP[p.fontFamily] || FONT_MAP.consolas);
     b.classList.toggle('no-hands', !p.hands);
     b.classList.toggle('no-keyboard', !p.keyboard);
+    applyKeyboardColor(p.kbColor || 'obsidian');
   }
   APP.applyPrefs = applyPrefs;
 
@@ -302,13 +420,13 @@
   function clearHeat(container) { $$('.heat', container).forEach(function (h) { h.style.background = ''; }); }
   APP.heatFor = heatFor; APP.paintHeat = paintHeat; APP.clearHeat = clearHeat;
 
-  // ------------------------------------------------------------------ eller (SVG, elin üstten görünüşü)
+  // ------------------------------------------------------------------ eller (holografik eller görseli + aktif parmak ucu ışığı)
   function renderHands() {
     var svg = $('#hands'); svg.setAttribute('viewBox', '0 0 362 171');
-    var T = { L5: [14, 80], L4: [38, 40], L3: [62, 20], L2: [95, 28], L1: [148, 100], R1: [207, 100], R2: [262, 24], R3: [292, 12], R4: [320, 26], R5: [343, 60] };
-    var o = '<defs><radialGradient id="tipglow" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#9dff6a"/><stop offset=".6" stop-color="#2fd42a" stop-opacity=".9"/><stop offset="1" stop-color="#18a018" stop-opacity="0"/></radialGradient></defs>' +
-      '<image href="img/eller.png" x="0" y="0" width="362" height="171" opacity=".45"/>';
-    Object.keys(T).forEach(function (k) { o += '<ellipse class="tip" id="tip-' + k + '" cx="' + T[k][0] + '" cy="' + (T[k][1] + 6) + '" rx="10" ry="13"/>'; });
+    var T = { L5: [71, 43], L4: [104, 30], L3: [128, 26], L2: [152, 47], L1: [163, 102], R1: [200, 102], R2: [211, 47], R3: [234, 26], R4: [259, 30], R5: [291, 43] };
+    var o = '<defs><radialGradient id="tipglow" cx=".5" cy=".5" r=".55"><stop offset="0" stop-color="#fef08a"/><stop offset=".45" stop-color="#4ade80" stop-opacity=".95"/><stop offset="1" stop-color="#16a34a" stop-opacity="0"/></radialGradient></defs>' +
+      '<image href="img/eller_holo.png" x="-14" y="-34" width="390" height="235" opacity=".95"/>';
+    Object.keys(T).forEach(function (k) { o += '<ellipse class="tip" id="tip-' + k + '" cx="' + T[k][0] + '" cy="' + T[k][1] + '" rx="12" ry="12"/>'; });
     svg.innerHTML = o;
   }
 
@@ -327,43 +445,140 @@
     });
     s += '</g>';
     $$('.bg-keyboard').forEach(function (el) { el.innerHTML = s; });
+    var cv = $('#splash-beam');
+    if (cv && !cv._started) {
+      cv._started = true;
+      var ctx = cv.getContext('2d'), t0 = now(), bChars = 'asdfjklşqwertyuıopğüzxcvbnmöç', flakes = [], settled = [], pile = new Array(96).fill(534), fTick = 0;
+      function spawnFlake(x, y, hue) {
+        if (flakes.length > 45) return;
+        flakes.push({
+          x: x + (Math.random() - 0.5) * 6,
+          y: y + (Math.random() - 0.5) * 4,
+          vx: (Math.random() - 0.5) * 0.35,
+          vy: 0.40 + Math.random() * 0.40,
+          sway: Math.random() * 6.28,
+          ch: bChars[(Math.random() * bChars.length) | 0],
+          hue: hue,
+          sz: 8 + Math.random() * 3.5,
+          life: 0
+        });
+      }
+      function drawBeam(ang, rx, ry, tiltDeg, hueBase, dir) {
+        var cx = 480, cy = 260, rad = tiltDeg * Math.PI / 180;
+        var cs = Math.cos(rad), sn = Math.sin(rad), steps = 52;
+        function pt(a) {
+          var x0 = rx * Math.cos(a), y0 = ry * Math.sin(a);
+          return [cx + x0 * cs - y0 * sn, cy + x0 * sn + y0 * cs];
+        }
+        ctx.save();
+        ctx.lineCap = 'round';
+        for (var i = 0; i < steps; i++) {
+          var f = i / steps;
+          var a1 = ang - dir * f * 1.45, a2 = ang - dir * (f + 1 / steps) * 1.45;
+          var p1 = pt(a1), p2 = pt(a2);
+          var hue = (hueBase + (ang * 57.3) - f * 70) % 360;
+          ctx.strokeStyle = 'hsla(' + hue + ', 95%, 60%, ' + ((1 - f) * 0.85).toFixed(3) + ')';
+          ctx.lineWidth = Math.max(0.8, (1 - f) * 6.5);
+          ctx.beginPath(); ctx.moveTo(p1[0], p1[1]); ctx.lineTo(p2[0], p2[1]); ctx.stroke();
+        }
+        var head = pt(ang), hh = (hueBase + ang * 57.3) % 360;
+        if (fTick % 8 === 0) spawnFlake(head[0], head[1], hh);
+        var tail = pt(ang - dir * 0.55);
+        if (fTick % 14 === 0) spawnFlake(tail[0], tail[1], (hh - 28 + 360) % 360);
+        var g = ctx.createRadialGradient(head[0], head[1], 0, head[0], head[1], 14);
+        g.addColorStop(0, 'rgba(255,255,255,1)');
+        g.addColorStop(0.35, 'hsla(' + hh + ', 100%, 65%, 0.85)');
+        g.addColorStop(1, 'hsla(' + hh + ', 100%, 60%, 0)');
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.arc(head[0], head[1], 14, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      }
+      function drawFlakes() {
+        ctx.save();
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.shadowBlur = 0;
+        for (var j = 0; j < settled.length; j++) {
+          var s = settled[j];
+          ctx.font = '600 ' + s.sz.toFixed(1) + 'px Consolas, monospace';
+          ctx.fillStyle = 'rgba(226, 232, 240, 0.78)';
+          ctx.fillText(s.ch, s.x, s.y);
+        }
+        for (var i = flakes.length - 1; i >= 0; i--) {
+          var fl = flakes[i];
+          fl.life++;
+          fl.x = Math.max(12, Math.min(948, fl.x + fl.vx + Math.sin(fl.sway + fl.life * 0.08) * 0.25));
+          fl.y += fl.vy;
+          var col = Math.max(0, Math.min(95, (fl.x / 10) | 0));
+          var floorY = pile[col];
+          if (fl.y >= floorY) {
+            if (pile[col] > 518) {
+              settled.push({ x: fl.x, y: floorY, ch: fl.ch, sz: fl.sz });
+              pile[col] -= 2.4;
+              if (settled.length > 220) settled.shift();
+            }
+            flakes.splice(i, 1);
+            continue;
+          }
+          ctx.font = '600 ' + fl.sz.toFixed(1) + 'px Consolas, monospace';
+          ctx.fillStyle = 'rgba(241, 245, 249, 0.85)';
+          ctx.fillText(fl.ch, fl.x, fl.y);
+        }
+        ctx.restore();
+      }
+      (function frame() {
+        var scr = $('#screen-splash');
+        if (scr && scr.classList.contains('active')) {
+          var sec = (now() - t0) / 1000;
+          fTick++;
+          ctx.setTransform(2, 0, 0, 2, 0, 0);
+          ctx.clearRect(0, 0, 960, 540);
+          drawBeam(sec * 0.65, 340, 88, -14, 190, 1);
+          drawBeam(-sec * 0.50 + 2.2, 320, 84, 14, 330, -1);
+          drawFlakes();
+        }
+        requestAnimationFrame(frame);
+      })();
+    }
   }
 
   // ------------------------------------------------------------------ hız göstergesi (orijinal: gümüş çerçeve, 0–500)
-  var GAUGE_MAX = 500;
-  function gaugeAngle(v) { return -115 + 230 * Math.min(1, Math.max(0, v / GAUGE_MAX)); }
+  var GAUGE_MAX = 500, GAUGE_SEGS = 24;
+  function gaugeAngle(v) { return -130 + 260 * Math.min(1, Math.max(0, v / GAUGE_MAX)); }
   function polar(cx, cy, r, deg) { var a = (deg - 90) * Math.PI / 180; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; }
-  function arc(r, a1, a2) {
-    var p1 = polar(105, 105, r, a1), p2 = polar(105, 105, r, a2);
-    return 'M' + p1[0].toFixed(1) + ' ' + p1[1].toFixed(1) + ' A' + r + ' ' + r + ' 0 ' + (a2 - a1 > 180 ? 1 : 0) + ' 1 ' + p2[0].toFixed(1) + ' ' + p2[1].toFixed(1);
-  }
   function renderGauge() {
     var g = $('#gauge');
     var s = '<defs>' +
-      '<linearGradient id="gbez" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#c3ccd8"/><stop offset="1" stop-color="#5d6a7f"/></linearGradient>' +
-      '<linearGradient id="gbez2" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#b6c0ce"/><stop offset="1" stop-color="#6e7a8f"/></linearGradient>' +
-      '<radialGradient id="gface" cx=".32" cy=".25" r=".9"><stop offset="0" stop-color="#eef3fa"/><stop offset=".55" stop-color="#b9c3d2"/><stop offset="1" stop-color="#7d899e"/></radialGradient>' +
-      '<radialGradient id="ghub" cx=".35" cy=".3" r=".7"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#7f8a9c"/></radialGradient>' +
+      '<radialGradient id="gsegbg" cx=".4" cy=".3" r=".85"><stop offset="0" stop-color="#1e293b"/><stop offset=".7" stop-color="#0f172a"/><stop offset="1" stop-color="#090d16"/></radialGradient>' +
+      '<radialGradient id="gsegin" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#243552"/><stop offset="1" stop-color="#111b2e"/></radialGradient>' +
       '</defs>';
-    s += '<circle cx="105" cy="105" r="103" fill="url(#gbez)" filter="drop-shadow(1px 2px 2px rgba(0,0,0,.4))"/>';
-    s += '<circle cx="105" cy="105" r="95" fill="url(#gbez2)"/>';
-    s += '<circle cx="105" cy="105" r="89" fill="url(#gface)" stroke="#4a5568" stroke-width="1"/>';
-    s += '<path d="' + arc(84, gaugeAngle(200), gaugeAngle(300)) + '" stroke="#2fbf2a" stroke-width="7" fill="none"/>';
-    s += '<path d="' + arc(84, gaugeAngle(300), gaugeAngle(343)) + '" stroke="#f3c614" stroke-width="7" fill="none"/>';
-    s += '<path d="' + arc(84, gaugeAngle(343), gaugeAngle(500)) + '" stroke="#ee1c12" stroke-width="7" fill="none"/>';
-    s += '<path d="' + arc(88, gaugeAngle(0) - 2, gaugeAngle(500) + 2) + '" stroke="#111" stroke-width="2" fill="none"/>';
-    for (var v = 0; v <= GAUGE_MAX; v += 50) {
-      var a = gaugeAngle(v), p1 = polar(105, 105, 87, a), p2 = polar(105, 105, 73, a);
-      s += '<line x1="' + p1[0].toFixed(1) + '" y1="' + p1[1].toFixed(1) + '" x2="' + p2[0].toFixed(1) + '" y2="' + p2[1].toFixed(1) + '" stroke="#111" stroke-width="3.2" stroke-linecap="round"/>';
-      if (v % 100 === 0) { var t = polar(105, 105, 60, a); s += '<text x="' + t[0].toFixed(1) + '" y="' + (t[1] + 4.5).toFixed(1) + '" text-anchor="middle" font-size="12.5" fill="#111" font-family="DejaVu Sans, Verdana, sans-serif">' + v + '</text>'; }
+    s += '<circle cx="105" cy="105" r="102" fill="url(#gsegbg)" stroke="rgba(186,214,248,.48)" stroke-width="2" filter="drop-shadow(0 4px 10px rgba(10,18,34,.42))"/>';
+    for (var i = 0; i < GAUGE_SEGS; i++) {
+      var a = -130 + (260 * i / (GAUGE_SEGS - 1));
+      var p1 = polar(105, 105, 92, a), p2 = polar(105, 105, 76, a);
+      s += '<line class="g-seg" data-i="' + i + '" x1="' + p1[0].toFixed(1) + '" y1="' + p1[1].toFixed(1) + '" x2="' + p2[0].toFixed(1) + '" y2="' + p2[1].toFixed(1) + '" stroke="rgba(71,85,105,.38)" stroke-width="5.2" stroke-linecap="round"/>';
     }
-    s += '<g class="needle" id="needle" style="transform: rotate(' + gaugeAngle(0) + 'deg)"><path d="M103.2 112 L104.2 30 L105.8 30 L106.8 112 Z" fill="#111"/></g>';
-    s += '<circle cx="105" cy="105" r="8" fill="url(#ghub)" stroke="#4a5568" stroke-width=".8"/>';
+    for (var v = 0; v <= GAUGE_MAX; v += 100) {
+      var t = polar(105, 105, 65, gaugeAngle(v));
+      s += '<text x="' + t[0].toFixed(1) + '" y="' + (t[1] + 3.5).toFixed(1) + '" text-anchor="middle" font-size="9.5" font-weight="700" fill="#94a3b8" font-family="DejaVu Sans, Verdana, sans-serif">' + v + '</text>';
+    }
+    s += '<circle cx="105" cy="105" r="53" fill="url(#gsegin)" stroke="rgba(56,189,248,.55)" stroke-width="1.6"/>';
     g.innerHTML = s;
   }
   function setGauge(v, live) {
     v = Math.round(num(v));
-    $('#needle').style.transform = 'rotate(' + gaugeAngle(v) + 'deg)';
+    var ratio = Math.min(1, Math.max(0, v / GAUGE_MAX));
+    var lit = v > 0 ? Math.max(1, Math.round(ratio * GAUGE_SEGS)) : 0;
+    $$('#gauge .g-seg').forEach(function (el, i) {
+      if (i < lit) {
+        var col = i < 9 ? '#22d3ee' : (i < 15 ? '#10b981' : (i < 19 ? '#f59e0b' : '#f43f5e'));
+        el.setAttribute('stroke', col);
+        el.style.filter = 'drop-shadow(0 0 3px ' + col + ')';
+      } else {
+        el.setAttribute('stroke', 'rgba(71,85,105,.38)');
+        el.style.filter = '';
+      }
+    });
     $('#gauge-value').textContent = v;
     $('#gauge-live').textContent = live != null ? ('anlık: ' + Math.round(num(live))) : '';
   }
@@ -729,7 +944,7 @@
     if (S.state === 'idle' || S.state === 'countdown') {
       sample.textContent = S.state === 'countdown' ? (S.lines[0] || '') : '';
       input.innerHTML = '<span class="caret"></span>';
-      if (S.state === 'idle') sample.innerHTML = '<span class="idle">Başlamak için yeşil düğmeye ya da Enter tuşuna basın</span>';
+      if (S.state === 'idle') sample.innerHTML = '<span class="idle">Başlamak için Başlat tuşuna ya da klavyede Enter tuşuna basınız</span>';
       return;
     }
     if (S.state === 'done') { sample.innerHTML = ''; input.innerHTML = ''; return; }
@@ -812,7 +1027,9 @@
     var locked = S && S.mode === 'lesson' && !isUnlocked(APP.user(), S.fam, S.n);
     var go = $('#btn-start');
     go.disabled = st === 'countdown' || locked;
-    $('use', go).setAttribute('href', st === 'running' ? '#i-pause' : '#i-play');
+    var goUse = $('use', go);
+    if (goUse) goUse.setAttribute('href', st === 'running' ? '#i-pause' : '#i-play');
+    go.classList.toggle('is-running', st === 'running');
     go.title = st === 'running' ? 'Duraklat (Esc)' : (st === 'paused' ? 'Devam et (Esc)' : 'Başlat (Enter)');
     $('#btn-stop').disabled = !(st === 'running' || st === 'paused' || st === 'countdown');
     var busy = st === 'running' || st === 'paused' || st === 'countdown';
