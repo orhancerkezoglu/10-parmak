@@ -1,0 +1,72 @@
+/* 10 Parmak — oyun menüsü ve oyun ekranı (sahne ölçüsü 960x540) */
+/* ana ekrandaki yazılı Oyunlar düğmesi */
+.games-btn { position: absolute; right: 8px; top: 6px; z-index: 46; display: flex; align-items: center; gap: 9px; height: 46px; padding: 0 20px 0 10px; border: 1px solid #6ee7b7; border-radius: 13px;
+  color: #fff; font-size: 18px; font-weight: 700; letter-spacing: 1.5px; text-shadow: 0 1px 2px rgba(0,0,0,.45); background: linear-gradient(155deg, #10b981 0%, #059669 60%, #047857 100%); box-shadow: 0 3px 10px rgba(16,185,129,.45), inset 0 1px 0 rgba(255,255,255,.4); transition: transform .12s; }
+.games-btn svg { width: 34px; height: 34px; padding: 2px; border-radius: 10px; background: #0f172a; }
+.games-btn:hover { filter: brightness(1.08); transform: scale(1.03); }
+.games-btn:active { transform: translateY(1px); }
+.games-btn:disabled { filter: grayscale(.7) opacity(.55); }
+.splash-ver { position: absolute; left: 22px; bottom: 16px; z-index: 3; color: #fff; font-size: 13px; text-shadow: 0 1px 2px rgba(0,0,0,.5); }
+
+/* ---------- oyun menüsü ---------- */
+#games-grid { position: absolute; left: 8px; top: 98px; width: 944px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.gcard { position: relative; display: flex; align-items: center; gap: 12px; height: 104px; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 12px; text-align: left; color: #0f172a;
+  background: linear-gradient(165deg, #ffffff 0%, #e2e8f0 100%); box-shadow: 0 3px 8px rgba(15,23,42,.25); }
+.gcard:hover { filter: brightness(1.05); }
+.gcard:active { transform: translateY(1px); }
+.gcard:focus-visible { outline: 2px solid #1d4fb8; outline-offset: 1px; }
+.gico { position: relative; flex: none; width: 58px; height: 58px; border-radius: 15px;
+  background: linear-gradient(155deg, #33415c 0%, #141b2d 100%); box-shadow: 0 3px 8px rgba(10,16,32,.4), inset 0 1px 0 rgba(255,255,255,.2); }
+.gico svg { position: absolute; left: 7px; top: 7px; width: 44px; height: 44px; }
+.gtxt { display: flex; flex-direction: column; gap: 4px; font-size: 11px; line-height: 14px; }
+.gtxt b { font-size: 16px; font-weight: 700; line-height: 18px; }
+.gtxt em { font-style: normal; color: #0b3fa8; font-weight: 600; }
+.gopts { position: absolute; left: 8px; top: 326px; width: 944px; height: 34px; padding: 0 12px; display: flex; align-items: center; gap: 28px; color: #f4f6fa; font-size: 12px;
+  background: linear-gradient(#8a9bb2 0%, #7d8fa8 45%, #63758f 100%); box-shadow: 1px 2px 3px rgba(30,40,60,.45), inset 1px 1px 0 rgba(255,255,255,.25); }
+.gopts > span, .gwho { display: flex; align-items: center; gap: 12px; }
+.gopts label, .gwho label { display: flex; align-items: center; gap: 5px; cursor: pointer; }
+.gopts input, .gwho input { margin: 0; }
+.gwho { margin-bottom: 8px; gap: 20px; }
+.gbadges { position: absolute; left: 8px; top: 370px; width: 944px; height: 158px; padding: 8px 12px;
+  background: linear-gradient(165deg, #ffffff 0%, #e2e8f0 100%); border: 1px solid #cbd5e1; border-radius: 12px; box-shadow: 0 3px 8px rgba(15,23,42,.25); }
+.gbadges h4 { margin: 0 0 8px; }
+#badges { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px 8px; }
+.badge { display: flex; align-items: center; gap: 8px; font-size: 12px; color: #526077; }
+.badge.on { color: #111; }
+.medal { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; font-size: 12px; font-weight: bold; color: #64748b;
+  background: #e2e8f0; border: 2px dashed #94a3b8; vertical-align: middle; }
+.medal.on { color: #5a3700; border: 2px solid #a86a06; background: radial-gradient(circle at 38% 28%, #fffbe0 0%, #ffd24a 45%, #e79a12 100%); box-shadow: 1px 2px 3px rgba(60,40,0,.4); }
+
+/* ---------- oyun ekranı ---------- */
+#game-area { position: absolute; left: 8px; top: 96px; width: 944px; height: 300px; overflow: hidden; border-radius: 8px; box-shadow: 1px 2px 3px rgba(30,40,60,.45); background: #b8c7d9; }
+#game-canvas { display: block; width: 944px; height: 300px; }
+#game-area.shake::after { content: ""; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 0 4px rgba(224,0,0,.75); opacity: 0; animation: gerr .28s; }
+@keyframes gerr { from { opacity: 1; } to { opacity: 0; } }
+.game-ov { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(60,72,92,.6); }
+.game-ov .txt { color: #fff; font-size: 20px; margin-right: 14px; }
+.game-ov .txtbtn { margin: 0 5px; }
+.go-box { width: 640px; max-height: 292px; overflow: auto; padding: 8px 20px 10px; background: linear-gradient(135deg, #eef2f8 0%, #c9d2df 60%, #a9b5c6 100%); border: 1px solid #cbd5e1; border-radius: 12px; box-shadow: 0 12px 32px rgba(10,18,35,.45); color: #0f172a; }
+.go-box h3 { margin: 0 0 8px; text-align: center; font-size: 17px; }
+.go-row { display: grid; grid-template-columns: 150px 1fr; gap: 10px; margin: 4px 0; font-size: 12px; }
+.go-row > span:first-child { text-align: right; color: #263248; }
+.go-row b { font-size: 15px; }
+.go-row .rec { color: #106214; }
+.go-row .chip { display: inline-block; margin-bottom: 3px; }
+.go-badges .medal { width: 36px; height: 36px; font-size: 11px; }
+.go-badges { margin: 5px 0 0; text-align: center; font-size: 12px; }
+.go-btns { display: flex; justify-content: center; gap: 10px; margin-top: 8px; }
+
+.game-side { position: absolute; top: 404px; height: 126px; padding: 8px 10px; font-size: 12px; color: #0f172a; background: linear-gradient(165deg, #ffffff 0%, #e2e8f0 100%); border: 1px solid #cbd5e1; border-radius: 8px; box-shadow: 0 2px 4px rgba(15,23,42,.25); }
+.game-left { left: 8px; width: 234px; }
+.game-right { left: 718px; width: 234px; }
+.game-side small { color: #344; font-size: 11px; }
+#game-typed { height: 27px; margin: 3px 0 6px; padding: 0 6px; overflow: hidden; white-space: pre; font: 19px/27px var(--mono); color: #777; background: #fff; border: 1px solid #6f7b8f; }
+#game-typed b { color: #106214; }
+#game-finger { height: 16px; font-size: 13px; color: #106214; }
+#game-how { margin-top: 5px; font-size: 10px; line-height: 12px; color: #344; }
+.gs-row { display: flex; justify-content: space-between; margin-bottom: 6px; }
+#gs-lives { color: #d00000; font-size: 15px; line-height: 14px; letter-spacing: 1px; }
+.game-kb { position: absolute; left: 252px; top: 404px; width: 668px; height: 184px; transform: scale(.683); transform-origin: 0 0;
+  background: var(--kb-bg); border: 1px solid var(--kb-border); border-radius: 10px; box-shadow: 0 3px 8px rgba(15,23,42,.35); }
+body.no-keyboard .game-kb { display: none; }
+#game-caps { position: absolute; left: 380px; top: 100px; z-index: 3; padding: 3px 12px; background: #cc140b; color: #fff; font-weight: bold; font-size: 12px; }

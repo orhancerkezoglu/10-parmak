@@ -504,7 +504,7 @@
     });
     return lines;
   }
-  APP.wrapText = wrapText;
+  APP.wrapText = wrapText; APP.weakKeys = weakKeys;
   function customDialog() {
     var u = APP.user();
     var listHtml = function () {
@@ -963,7 +963,7 @@
       '<h4>Hız ve puanlar</h4><ul><li><b>Brüt hız:</b> dakikada yazılan karakter (Enter dahil).</li><li><b>Net hız:</b> dakikada doğru yazılan karakter.</li><li><b>Doğruluk:</b> hatasız vuruşların tüm vuruşlara oranı.</li><li><b>Başarı indeksi (0–100):</b> doğruluk × (net hız ÷ hedef hız); hedefe ulaşınca doğruluk oranına eşit olur.</li><li>Gösterge, ilk 3 saniyeden sonra ortalama net hızı gösterir; 10 saniyeden sonra altında son 10 saniyenin anlık hızı yazar.</li></ul>' +
       '<h4>Ders geçme</h4><p>Bir dersi geçmek için dersi sonuna kadar yazıp doğruluk ve net hız barajını aşmalısınız (varsayılan %90 doğruluk; Acemi 60, Orta 100, İleri 120 net kar/dk). Ders kilidi açıksa bir ders geçilmeden sonrakine geçilemez. Baraj ve kilit Tercihler’den değiştirilebilir.</p>' +
       '<h4>Kısayollar</h4><ul><li><b>Enter:</b> başlat / sonraki satır</li><li><b>Esc:</b> duraklat / devam et (pencereden çıkınca otomatik duraklar)</li><li><b>Yapıştırma</b> yazma alanında kapalıdır.</li></ul>' +
-      '<h4>Diğer bölümler</h4><ul><li><b>Hız testi:</b> 1, 3 veya 5 dakikalık süreli test.</li><li><b>Serbest metin:</b> kendi metninizi yazarak çalışın; zayıf tuşlarınıza özel alıştırma oluşturun.</li><li><b>İstatistikler:</b> özet, gelişim grafiği, geçmiş tablosu, hata ısı haritası; Excel (CSV) ve yazdırma.</li><li><b>Öğretmen:</b> kullanıcı ekranındaki 🎓 düğmesi; tüm öğrencilerin özetini gösterir, öğrenci dosyalarını içe aktarır.</li><li><b>Yedek:</b> tüm verileri dosyaya kaydedin ya da geri yükleyin. Veriler yalnızca bu bilgisayardaki tarayıcıda saklanır; düzenli yedek almanızı öneririz.</li></ul>' +
+      '<h4>Diğer bölümler</h4><ul><li><b>Hız testi:</b> 1, 3 veya 5 dakikalık süreli test.</li><li><b>Serbest metin:</b> kendi metninizi yazarak çalışın; zayıf tuşlarınıza özel alıştırma oluşturun.</li><li><b>İstatistikler:</b> özet, gelişim grafiği, geçmiş tablosu, hata ısı haritası; Excel (CSV) ve yazdırma.</li><li><b>Oyunlar:</b> beş mini oyun ve hepsinden oluşan Karışık oyun. “Öğrendiğim harfler” seçiliyken yalnızca geldiğiniz derse kadar gördüğünüz harfler çıkar. Harf avında zorlandığınız harfler altın renklidir. Esc duraklatır, Backspace seçili kelimeyi bırakır. Skorlar ve rozetler kullanıcıya özel saklanır.</li><li><b>Öğretmen:</b> kullanıcı ekranındaki 🎓 düğmesi; tüm öğrencilerin özetini gösterir, öğrenci dosyalarını içe aktarır.</li><li><b>Yedek:</b> tüm verileri dosyaya kaydedin ya da geri yükleyin. Veriler yalnızca bu bilgisayardaki tarayıcıda saklanır; düzenli yedek almanızı öneririz.</li></ul>' +
       '<h4>Hakkında</h4><p>10 Parmak, Türkçe F ve Q klavye için on parmak yazma çalışma programıdır. 198 ders içerir: 194 ders eski HotKey programının ders dosyalarından aktarılmış, eksik olan 4 ders (F 19, Q 46, Orta 75) yeniden yazılmıştır. İnternet bağlantısı gerektirmez.</p></div>';
     modal({ title: 'Yardım', wide: true, body: html, focus: false, buttons: [{ label: '✓ Tamam', cls: 'primary' }] });
   }
@@ -989,6 +989,7 @@
       var a = target.keyStats[k], b = src.keyStats[k];
       if (!a || (b.hit > a.hit)) target.keyStats[k] = b;
     });
+    if (APP.mergeGames) APP.mergeGames(target, src);
     target.lastActive = Math.max(target.lastActive || 0, src.lastActive || 0) || null;
   }
   function importFiles(files) {
@@ -1145,7 +1146,7 @@
       'user-add': addUserDialog,
       'user-del': function () { if (!APP.db().users.length) return; deleting = !deleting; renderUsers(); },
       teacher: teacherEntry, backup: backupDialog, fullscreen: toggleFullscreen, help: helpDialog,
-      open: openLessonDialog, speedtest: speedTestDialog, custom: customDialog, stats: function () { statsDialog(); }, prefs: prefsDialog,
+      open: openLessonDialog, speedtest: speedTestDialog, custom: customDialog, stats: function () { statsDialog(); }, games: function () { APP.openGames(); }, prefs: prefsDialog,
       'next-lesson': function () {
         var u = APP.user(); if (!u) return;
         var s = APP.session(), f = APP.fam(u.layout);

@@ -38,12 +38,12 @@
       layout: layout || 'q1', layoutChosen: !!layout, last: { f: 1, q: 1 },
       options: { mask: false, nobs: true, block: false, show: false },
       prefs: { theme: 'light', kbColor: 'obsidian', fontFamily: 'consolas', fontSize: 'normal', hands: true, keyboard: true, countdown: true, keySound: true, errSound: true, doneSound: true, applause: true, volume: 100, symbol: '♦', soundProfile: 'daktilo' },
-      results: [], progress: {}, keyStats: {}, confusion: {}, customTexts: []
+      results: [], progress: {}, keyStats: {}, confusion: {}, customTexts: [], games: {}
     };
   }
   function fixUser(u) {
     var d = defaultUser(u.name);
-    ['layout', 'last', 'options', 'prefs', 'results', 'progress', 'keyStats', 'confusion', 'customTexts'].forEach(function (k) {
+    ['layout', 'last', 'options', 'prefs', 'results', 'progress', 'keyStats', 'confusion', 'customTexts', 'games'].forEach(function (k) {
       if (u[k] == null) u[k] = d[k];
     });
     u.options = Object.assign({}, d.options, u.options);
@@ -210,6 +210,7 @@
       if (ok) { beep(660, 0.15, 'sine', 0.16 * v); beep(880, 0.15, 'sine', 0.16 * v, 0.15); beep(1320, 0.3, 'sine', 0.16 * v, 0.3); }
       else { beep(440, 0.2, 'triangle', 0.14 * v); beep(330, 0.3, 'triangle', 0.14 * v, 0.2); }
     },
+    pop: function () { var u = APP.user(); if (!u || !u.prefs.doneSound) return; var v = vol(); beep(740, 0.07, 'triangle', 0.12 * v); beep(1110, 0.10, 'triangle', 0.10 * v, 0.05); }, // oyunlarda hedef vuruldu
     applause: function () { var u = APP.user(); if (u && u.prefs.applause !== false) applause(); }
   };
   // "Tebrikler!" kutlaması
@@ -747,15 +748,21 @@
   function expectedChar() { var l = currentLine(); return S.buf.length < l.length ? l[S.buf.length] : '\n'; }
   function recordKey(exp, ok, dt) {
     var u = APP.user(); var k = exp === '\n' ? '\n' : exp;
+    recordStat(u, k, ok, dt);
+    if (!ok) S.errKeys[k] = (S.errKeys[k] || 0) + 1;
+  }
+  // Kalıcı tuş istatistiği (dersler ve oyunlar ortak kullanır)
+  function recordStat(u, k, ok, dt) {
     var st = u.keyStats[k] || (u.keyStats[k] = { hit: 0, err: 0, ms: 0, msN: 0 });
     st.hit++;
-    if (!ok) { st.err++; S.errKeys[k] = (S.errKeys[k] || 0) + 1; }
+    if (!ok) st.err++;
     if (dt && dt >= 40 && dt <= 2500) { st.ms = (st.ms || 0) + dt; st.msN = (st.msN || 0) + 1; }
   }
   var FINGER_NAMES = {
     L5: 'Sol Serçe', L4: 'Sol Yüzük', L3: 'Sol Orta', L2: 'Sol İşaret', L1: 'Sol Başparmak',
     R1: 'Sağ Başparmak', R2: 'Sağ İşaret', R3: 'Sağ Orta', R4: 'Sağ Yüzük', R5: 'Sağ Serçe'
   };
+  APP.recordStat = recordStat;
   APP.fingerAnalysis = function (u) {
     u = u || APP.user();
     var map = {};
@@ -1034,7 +1041,7 @@
     $('#btn-stop').disabled = !(st === 'running' || st === 'paused' || st === 'countdown');
     var busy = st === 'running' || st === 'paused' || st === 'countdown';
     $$('#layout-radios input').forEach(function (r) { r.disabled = busy; });
-    $$('#screen-main .toolbar .tb').forEach(function (b) {
+    $$('#screen-main .toolbar .tb, #screen-main .games-btn').forEach(function (b) {
       var act = b.getAttribute('data-act');
       if (act !== 'fullscreen' && act !== 'help') b.disabled = st === 'countdown';
     });
