@@ -207,7 +207,9 @@
   function home() {
     K.view('net-lobby'); $('#net-user').textContent = APP.user().name; shownKey = '';
     var body = $('#net-body'), g = K.gdata().net; body.className = 'wide'; body.innerHTML = '<div class="np"><p>Ağ yardımcısı aranıyor…</p></div>';
-    hello().then(function () {
+    // Program yeni açıldıysa yardımcının başlaması birkaç saniye sürebilir
+    var left = tok ? 6 : 0;
+    (function find() { return hello().catch(function (e) { if (!left-- || R || !visible()) throw e; return new Promise(function (r) { setTimeout(r, 1000); }).then(find); }); })().then(function () {
       if (R || !visible()) return;
       body.className = '';
       body.innerHTML = '<div class="np"><h4>Yarış kur</h4><p>Bir kişi yarışı kurar, diğerleri kendi bilgisayarlarından katılır. En az 2, en çok 4 kişi yarışır.</p>' +

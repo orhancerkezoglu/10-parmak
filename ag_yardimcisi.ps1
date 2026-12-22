@@ -43,7 +43,7 @@ function Get-Lan {
     $prop = $nic.GetIPProperties(); $gw = 1
     foreach ($g in $prop.GatewayAddresses) { if ($g.Address.AddressFamily -eq 'InterNetwork') { $gw = 0 } }
     foreach ($a in $prop.UnicastAddresses) {
-      if ($a.Address.AddressFamily -eq 'InterNetwork' -and (Is-Private $a.Address)) {
+      if ($a.Address.AddressFamily -eq 'InterNetwork' -and (Is-Private $a.Address) -and $a.Address.ToString() -notlike '169.254.*') {
         $b = $a.Address.GetAddressBytes()
         if ($b[0] -eq 100 -or $b[0] -eq 169 -or $b[0] -eq 127) { $gw = 2 }
         $list += New-Object PSObject -Property @{ ip = $a.Address.ToString(); order = $gw }

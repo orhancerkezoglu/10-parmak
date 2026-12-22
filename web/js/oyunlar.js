@@ -713,7 +713,7 @@
   }
   function starText(k) { return '★★★'.slice(0, k) + '☆☆☆'.slice(0, 3 - k); }
   function award(g, id, score) {
-    var out = [], clean = !mix && G.g.stream && G.errs === 0 && G.hits >= 60;
+    var out = [], clean = !mix && id !== 'ag' && G.g.stream && G.errs === 0 && G.hits >= 60;
     var tests = {
       ilk: true, kelime50: g.words >= 50, kelime500: g.words >= 500, seri20: G.maxCombo >= 20 && !G.g.stream && !mix,
       hatasiz: clean, hiz100: id === 'sprint' && score >= 100, hiz200: id === 'sprint' && score >= 200,
