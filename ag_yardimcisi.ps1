@@ -6,7 +6,9 @@
 # Bu dosyada yalnizca ASCII karakter kullanin (PowerShell 5.1 BOM'suz UTF-8 okuyamaz).
 param([int]$Port, [string]$Anahtar, [int]$AgPort = 47810)
 $ErrorActionPreference = 'Stop'
-if ($Anahtar -notmatch '^[0-9a-zA-Z]{8,64}$') { exit 1 }
+# Turkce Windows'ta I/i harfleri buyuk-kucuk harf duyarsiz karsilastirmalari bozar; -cmatch kullanin.
+[Threading.Thread]::CurrentThread.CurrentCulture = [Globalization.CultureInfo]::InvariantCulture
+if ($Anahtar -cnotmatch '^[0-9a-zA-Z]{8,64}$') { exit 1 }
 
 $RULE = '10 Parmak ag yarisi'
 $MAXP = 4            # en cok oyuncu
@@ -149,7 +151,7 @@ function Step-Scan {
         } elseif ($old -gt 900) { $end = $true }
       } else {
         while ($i.t.Available -gt 0 -and $i.buf.Length -lt 4000) { $b = New-Object byte[] 2048; $n = $i.t.GetStream().Read($b, 0, 2048); $i.buf += $ascii.GetString($b, 0, $n) }
-        if ($i.buf -match "(?m)^oda=([A-Za-z0-9_-]{1,200})\.([0-9])\.([01])`$") { [void]$s.found.Add("r=$($i.ip).$($Matches[1]).$($Matches[2]).$($Matches[3])"); $end = $true }
+        if ($i.buf -cmatch "(?m)^oda=([A-Za-z0-9_-]{1,200})\.([0-9])\.([01])`$") { [void]$s.found.Add("r=$($i.ip).$($Matches[1]).$($Matches[2]).$($Matches[3])"); $end = $true }
         elseif ($old -gt 1500) { $end = $true }
       }
     } catch { $end = $true }
@@ -180,7 +182,7 @@ function Handle($c, [string]$path, [string]$body) {
     if ($path -eq '/esitle') { Send-Reply $c 200 (Do-Sync (Read-Form $body) $false); return }
     Send-Reply $c 404 ''; return
   }
-  if ($path -notmatch '^/([a-z]+)\?k=([0-9a-zA-Z]+)$' -or $Matches[2] -cne $Anahtar) { Send-Reply $c 403 ''; return }
+  if ($path -cnotmatch '^/([a-z]+)\?k=([0-9a-zA-Z]+)$' -or $Matches[2] -cne $Anahtar) { Send-Reply $c 403 ''; return }
   $what = $Matches[1]; $f = Read-Form $body
   $script:lastPing = Now; $script:gotPing = $true
   switch ($what) {
@@ -202,7 +204,7 @@ function Handle($c, [string]$path, [string]$body) {
     'esitle' {
       if ($f['ip']) {
         $ip = $f['ip'] -replace '-', '.'; $o = $null
-        if ($ip -notmatch '^\d{1,3}(\.\d{1,3}){3}$' -or -not [Net.IPAddress]::TryParse($ip, [ref]$o) -or -not (Is-Private $o)) { Send-Reply $c 200 'err=adres'; break }
+        if ($ip -cnotmatch '^\d{1,3}(\.\d{1,3}){3}$' -or -not [Net.IPAddress]::TryParse($ip, [ref]$o) -or -not (Is-Private $o)) { Send-Reply $c 200 'err=adres'; break }
         Send-Reply $c 200 (Forward $ip "id=$($f['id'])`nkey=$($f['key'])`nd=$($f['d'])`nbye=$($f['bye'])`n")
       } else {
         if ($room -and $f.ContainsKey('meta')) { $room.meta = $f['meta']; $room.closed = $f['kilit'] -eq '1' }
@@ -230,7 +232,7 @@ function Step-Conn($c) {
         $script:lastWork = Now
         # Baska bir internet sitesinin sayfasi bu kapiya ulasamasin (programin sayfasi 'null' gonderir)
         if (-not $c.lan -and $head -match '(?im)^origin:\s*(\S+)' -and $Matches[1] -ne 'null' -and $Matches[1] -notlike 'file:*') { Send-Reply $c 403 ''; return }
-        if ($head -match '^(GET|POST) (\S{1,200}) HTTP') { $path = $Matches[2]; Handle $c $path $c.buf.Substring($k + 4, $len) } else { Send-Reply $c 400 '' }
+        if ($head -cmatch '^(GET|POST) (\S{1,200}) HTTP') { $path = $Matches[2]; Handle $c $path $c.buf.Substring($k + 4, $len) } else { Send-Reply $c 400 '' }
         return
       }
     }
