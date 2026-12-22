@@ -1,9 +1,13 @@
 /* 10 Parmak — piyano modu (sahne ölçüsü 960x540; .game-side, .game-kb, .game-ov ortak stilleri oyunlar.css'te) */
 .games-btn.piano-btn { right: 192px; border-color: #c4b5fd; background: linear-gradient(155deg, #8b5cf6 0%, #6d28d9 60%, #4c1d95 100%); box-shadow: 0 3px 10px rgba(109,40,217,.45), inset 0 1px 0 rgba(255,255,255,.4); }
 
-#piano-songs { position: absolute; left: 8px; top: 96px; width: 944px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px 8px; }
+#piano-songs { position: absolute; left: 4px; top: 92px; width: 952px; max-height: 356px; padding: 4px; overflow-y: auto; scrollbar-width: thin; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px 8px; }
 .pcard { display: flex; align-items: center; gap: 9px; min-width: 0; height: 53px; padding: 0 8px; border: 1px solid #cbd5e1; border-left: 5px solid var(--c); border-radius: 12px; text-align: left; color: #0f172a;
   background: linear-gradient(165deg, #ffffff 0%, #e2e8f0 100%); box-shadow: 0 3px 8px rgba(15,23,42,.25); }
+.pwrap { position: relative; min-width: 0; }
+.pwrap .pcard { width: 100%; padding-right: 28px; }
+.pdel { position: absolute; right: 5px; top: 4px; width: 22px; height: 22px; border: 0; border-radius: 6px; background: transparent; color: #64748b; font: bold 16px/20px "Segoe UI", sans-serif; }
+.pdel:hover, .pdel:focus-visible { background: #dc2626; color: #fff; }
 .pcard:hover { filter: brightness(1.05); }
 .pcard:active { transform: translateY(1px); }
 .pcard:focus-visible { outline: 2px solid #1d4fb8; outline-offset: 1px; }
@@ -21,8 +25,8 @@
 .po-row input { margin: 0; }
 .po-row select { height: 24px; border: 1px solid #94a3b8; border-radius: 6px; background: #fff; }
 .po-row select:disabled { opacity: .45; }
-#piano-desc { margin-top: 13px; width: 780px; font-size: 12px; color: #cbd5e1; }
-#piano-free { position: absolute; right: 14px; bottom: 11px; }
+#piano-desc { margin-top: 9px; width: 610px; font-size: 12px; line-height: 15px; color: #cbd5e1; }
+#piano-btns { position: absolute; right: 14px; bottom: 11px; display: flex; gap: 8px; }
 
 #piano-area { position: absolute; left: 8px; top: 96px; width: 944px; height: 300px; overflow: hidden; border-radius: 8px; box-shadow: 1px 2px 3px rgba(30,40,60,.45); background: #0b1020; }
 #piano-canvas { display: block; width: 944px; height: 300px; }

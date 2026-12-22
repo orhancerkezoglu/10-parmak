@@ -28,6 +28,34 @@
     var p = pdata(); if (HIZ.indexOf(p.pace) >= 0) return p.pace;
     var t = APP.targetNet(lessonNo()); return HIZ.filter(function (h) { return h >= t; })[0] || HIZ[HIZ.length - 1];
   }
+  // ------------------------------------------------------------------ kullanıcının kendi şarkıları (midi.js)
+  function midiAl(file) {
+    if (!file) return;
+    if (file.size > 3e6) { APP.alert('Dosya çok büyük. MIDI dosyaları genellikle 1 MB’tan küçüktür.', '⚠️', 'Kendi şarkını ekle'); return; }
+    file.arrayBuffer().then(function (buf) { midiSor(window.MIDI.oku(buf), file.name.replace(/\.[^.]*$/, '').replace(/[_\s]+/g, ' ').trim()); })
+      .catch(function (e) { APP.alert(esc(e && e.midi ? e.message : 'Dosya okunamadı.') + '<br>Uzantısı .mid ya da .midi olan bir dosya seçin. MP3 gibi ses dosyaları notaya çevrilemez.', '⚠️', 'Kendi şarkını ekle'); });
+  }
+  function midiSor(gr, ad) {
+    var sec = window.MIDI.ezgiNo(gr);
+    APP.modal({
+      title: 'Kendi şarkını ekle',
+      body: '<div class="form-row"><label for="md-ad">Şarkının adı</label><input type="text" id="md-ad" maxlength="40" autocomplete="off" value="' + esc(ad.slice(0, 40)) + '"></div>' +
+        '<div class="form-row"><label for="md-ezgi">Ezgiyi çalan bölüm</label><select id="md-ezgi">' + gr.map(function (g, i) { return '<option value="' + i + '"' + (i === sec ? ' selected' : '') + '>' + esc(window.MIDI.bolumAdi(g, i)) + '</option>'; }).join('') + '</select></div>' +
+        '<p>Süre ' + APP.fmtTime(window.MIDI.sure(gr)) + '. Ezgi ekranda akar, öteki bölümler eşlik olarak duyulur. Şarkı yalnızca bu bilgisayarda saklanır.</p><div class="err" id="md-err"></div>',
+      buttons: [{ label: '✗ Vazgeç' }, { label: '✓ Ekle', cls: 'primary', onClick: function () {
+        var isim = $('#md-ad').value.trim(); if (!isim) { $('#md-err').textContent = 'Şarkıya bir ad verin.'; return false; }
+        var id = window.MIDI.ekle(isim, gr, +$('#md-ezgi').value);
+        if (!id) { $('#md-err').textContent = 'Yer kalmadı. Eklediğiniz şarkılardan birini silip yeniden deneyin.'; return false; }
+        render(); setTimeout(function () { var b = $('#piano-songs [data-song="' + id + '"]'); if (b) { b.focus(); b.scrollIntoView({ block: 'nearest' }); } APP.toast('Şarkı eklendi: ' + isim); }, 0);
+      } }]
+    });
+  }
+  function midiSil(id) {
+    APP.confirm('“' + esc(songById(id).ad) + '” listenizden silinsin mi? Bu şarkıdaki yıldızlar da silinir.', '🗑️', 'Şarkıyı sil', '✓ Sil').then(function (ok) {
+      if (!ok) return; window.MIDI.sil(id);
+      APP.db().users.forEach(function (u) { var g = u.games && u.games.piano; if (g && g.songs) delete g.songs[id]; }); APP.save(); render();
+    });
+  }
   function songById(id) { return window.SARKILAR.filter(function (s) { return s.id === id; })[0]; }
 
   // ------------------------------------------------------------------ piyano sesi
@@ -189,9 +217,9 @@
   // ------------------------------------------------------------------ çalma
   function sound(i) { // şarkının i. notası ve gerekiyorsa eşliği
     var n = P.notes[i], beat = 60 / P.song.bpm;
-    tone(n.m, n.bar ? 1 : 0.86, n.d * beat + 0.9); hit(n.m, black(n.m) ? '#a78bfa' : P.color); P.lastM = n.m;
+    tone(n.a || n.m, n.bar ? 1 : 0.86, (n.l || n.d) * beat + 0.9); hit(n.m, black(n.m) ? '#a78bfa' : P.color); P.lastM = n.m;
     if (n.chNew) { tone(n.ch.bas, 0.62, 2.6); n.ch.ses.forEach(function (m) { tone(m, 0.26, 2.2); }); }
-    if (P.rich) tone(n.m + 12, 0.24, n.d * beat + 0.6); // hedeften hızlı yazınca tempo değil, ses zenginleşir
+    if (P.rich) tone((n.a || n.m) + 12, 0.24, (n.l || n.d) * beat + 0.6); // hedeften hızlı yazınca tempo değil, ses zenginleşir
   }
   function type(ch) {
     if (!P) return;
@@ -228,6 +256,8 @@
     }
     P.beat = beat;
     while (P.i < N.length && N[P.i].s <= P.beat + 1e-6 && (P.state !== 'run' || P.src !== 'nota' || P.i < P.p)) { sound(P.i); P.i++; }
+    var sinir = P.state === 'run' && P.src === 'nota' && P.i < N.length ? N[P.i].s - 1e-6 : Infinity, es; // eşlik, beklenen notanın önüne geçmez
+    while ((es = P.eslik[P.j]) && es.s <= P.beat + 1e-6 && es.s < sinir) { tone(es.m, 0.42, es.d + 0.7); P.j++; }
     var c = N[Math.max(0, P.i - 1)]; P.cam = c.y + c.h * Math.min(1, Math.max(0, (P.beat - c.s) / c.d));
     return P.beat > P.end;
   }
@@ -245,11 +275,13 @@
     focus();
   }
   function play(id, demo) {
-    var p = pdata(), song = songById(id), notes = window.sarkiCoz(song), nota = p.src === 'nota', e = notes[notes.length - 1], len = e.s + e.d;
-    if (!nota && len * 60 / song.bpm < 45) notes = notes.concat(notes.map(function (n) { return Object.assign({}, n, { s: n.s + len }); })); // kısa şarkı iki kez çalar
-    e = notes[notes.length - 1];
-    P = { song: song, src: p.src, lesson: lessonNo(), pace: pace(), notes: notes, end: e.s + e.d, text: '', color: song.renk, i: 0, p: 0, beat: 0, cam: 0, scroll: 0, t: 0, ok: 0, errs: 0, tank: 0, cap: 1, avg: 60 / pace(), stall: 0, wait: 0, rich: false, lastT: 0, wrong: false };
+    var p = pdata(), song = songById(id), notes = song.kendi ? window.MIDI.coz(song.kendi) : window.sarkiCoz(song), es = song.kendi ? window.MIDI.eslik(song.kendi) : [], nota = p.src === 'nota', e = notes[notes.length - 1], len = e.s + e.d;
+    es.forEach(function (n) { len = Math.max(len, n.s + n.d); });
+    function iki(a) { return a.concat(a.map(function (n) { return Object.assign({}, n, { s: n.s + len }); })); }
+    if (!nota && len * 60 / song.bpm < 45) { notes = iki(notes); es = iki(es); len *= 2; } // kısa şarkı iki kez çalar
+    P = { song: song, src: p.src, lesson: lessonNo(), pace: pace(), notes: notes, end: len, eslik: es, j: 0, text: '', color: song.renk, i: 0, p: 0, beat: 0, cam: 0, scroll: 0, t: 0, ok: 0, errs: 0, tank: 0, cap: 1, avg: 60 / pace(), stall: 0, wait: 0, rich: false, lastT: 0, wrong: false };
     if (nota) { var nk = noteKeys(APP.user().layout); P.text = notes.map(function (x) { return nk.byNote[x.m]; }).join(''); } else { P.next = textSource(p.src, P.lesson); fillText(); }
+    if (nota && !demo) { P.beat = notes[0].s; while (es[P.j] && es[P.j].s < P.beat - 1e-6) P.j++; } // ilk tuşta ezgi başlasın, giriş beklenmesin
     var ms = notes.map(function (n) { return n.m; }); setRange(Math.min.apply(null, ms), Math.max.apply(null, ms));
     var y = 0; notes.forEach(function (n) { n.y = y; n.h = 23 + 18 * Math.min(2, n.d); y += n.h; }); // uzun notalar uzun görünür, ama sıradaki harfler hep ekranda kalır
     if (p.src === 'nota') P.labels = noteKeys(APP.user().layout).byNote;
@@ -314,8 +346,9 @@
     var p = pdata(), u = APP.user(), f = APP.fam(u.layout), total = 0;
     $('#piano-songs').innerHTML = window.SARKILAR.map(function (s, i) {
       var r = p.songs[s.id], st = r ? r.st : 0; total += st;
-      return '<button type="button" class="pcard" data-song="' + s.id + '" style="--c:' + s.renk + '" title="' + esc(s.ad + ' • ' + s.kim) + '"><i>' + (i + 1) + '</i><span><b>' + esc(s.ad) + '</b><small>' + esc(s.kim) + '</small><em>' + ['', 'Kolay', 'Orta', 'Zor'][s.zor] + '<span class="stars">' + stars(st) + '</span>' + (r && r.sp ? r.sp + ' kar/dk' : '') + '</em></span></button>';
+      return (s.kendi ? '<div class="pwrap">' : '') + '<button type="button" class="pcard" data-song="' + s.id + '" style="--c:' + s.renk + '" title="' + esc(s.ad + ' • ' + s.kim) + '"><i>' + (i + 1) + '</i><span><b>' + esc(s.ad) + '</b><small>' + esc(s.kim) + '</small><em>' + ['', 'Kolay', 'Orta', 'Zor'][s.zor] + '<span class="stars">' + stars(st) + '</span>' + (r && r.sp ? r.sp + ' kar/dk' : '') + '</em></span></button>' + (s.kendi ? '<button type="button" class="pdel" data-del="' + s.id + '" title="Şarkıyı sil" aria-label="' + esc(s.ad) + ' şarkısını sil">×</button></div>' : '');
     }).join('');
+    $$('#piano-songs .pdel').forEach(function (b) { b.addEventListener('click', function () { midiSil(b.getAttribute('data-del')); }); });
     $$('#piano-songs .pcard').forEach(function (b) { b.addEventListener('click', function () { play(b.getAttribute('data-song')); }); });
     $('#piano-user').textContent = '★ ' + total + ' / ' + window.SARKILAR.length * 3;
     $$('input[name=psrc]').forEach(function (r) { r.checked = r.value === p.src; });
@@ -326,7 +359,7 @@
   }
   function desc() { var p = pdata(); $('#piano-desc').textContent = SRC[p.src][1]; $('#piano-lesson').disabled = !usesLesson(p.src); $('#piano-pace').disabled = p.src === 'nota'; }
   function back() { if (P) menu(); else { APP.show('screen-main'); APP.focusInput(); } }
-  APP.openPiano = function () { dersNo = null; P = null; menu(); };
+  APP.openPiano = function () { dersNo = null; P = null; window.MIDI.yukle(); menu(); };
 
   // ------------------------------------------------------------------ girişler
   function focus() { var t = $('#piano-input'); if (document.activeElement !== t) t.focus({ preventScroll: true }); }
@@ -368,6 +401,10 @@
     });
     $('#piano-back').addEventListener('click', back);
     $('#piano-free').addEventListener('click', free);
+    var dosya = $('#piano-file'); $('#piano-midi').addEventListener('click', function () { dosya.click(); });
+    dosya.addEventListener('change', function () { var f = dosya.files[0]; dosya.value = ''; midiAl(f); });
+    $('#screen-piano').addEventListener('dragover', function (e) { e.preventDefault(); });
+    $('#screen-piano').addEventListener('drop', function (e) { e.preventDefault(); if (!P && !APP.modalOpen()) midiAl(e.dataTransfer.files[0]); });
     $('#pn-demo').addEventListener('click', function () { if (P.state === 'demo') restart(); else if (P.state !== 'over') play(P.song.id, true); });
     $('#pn-resume').addEventListener('click', resume); $('#pn-restart').addEventListener('click', restart); $('#pn-quit').addEventListener('click', menu);
     $('#pn-next').addEventListener('click', nextSong); $('#pn-again').addEventListener('click', restart); $('#pn-menu').addEventListener('click', menu);

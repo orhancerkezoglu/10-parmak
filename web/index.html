@@ -243,7 +243,8 @@
           <label>Hedef hız <select id="piano-pace"></select> kar/dk</label>
           <label><input type="checkbox" id="piano-hint"> Basılacak tuşu göster</label></div>
         <div id="piano-desc"></div>
-        <button type="button" class="txtbtn" id="piano-free">Serbest çal</button>
+        <div id="piano-btns"><button type="button" class="txtbtn" id="piano-midi" title="Bilgisayarınızdaki bir MIDI dosyasını (.mid) şarkı listesine ekler">Kendi şarkını ekle (MIDI)</button><button type="button" class="txtbtn" id="piano-free">Serbest çal</button></div>
+        <input type="file" id="piano-file" class="hidden" accept=".mid,.midi,.kar,audio/midi,audio/x-midi" tabindex="-1" aria-label="MIDI dosyası">
       </div>
     </div>
 
@@ -293,6 +294,7 @@
 <script src="js/oyunlar.js"></script>
 <script src="js/agyaris.js"></script>
 <script src="js/sarkilar.js"></script>
+<script src="js/midi.js"></script>
 <script src="js/piyano.js"></script>
 </body>
 </html>
