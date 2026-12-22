@@ -51,7 +51,26 @@
     u.last = Object.assign({}, d.last, u.last);
     if (u.prefs.volV !== 2) { u.prefs.volume = Math.max(100, u.prefs.volume || 0); u.prefs.volV = 2; }
     if (!u.id) u.id = d.id;
+    if (u.mufV) undoV3(u);
     return u;
+  }
+  // 4.x kurulumu (179 dersli müfredat) ilerlemeyi kendi ders numaralarına çevirmişti; 99 derslik numaralara geri alınır.
+  // Parçalar: [99'luk ders no, 179'luk ders no, adet]
+  var V3_PARTS = {
+    f: [[1, 1, 5], [6, 7, 5], [11, 13, 5], [16, 19, 5], [21, 25, 5], [26, 31, 1], [27, 98, 4], [31, 103, 5], [36, 109, 5], [41, 115, 5], [46, 68, 4], [50, 73, 5], [55, 79, 1], [56, 32, 3], [59, 121, 22], [81, 161, 19]],
+    q: [[1, 1, 5], [6, 7, 5], [11, 13, 5], [16, 19, 5], [21, 25, 5], [26, 31, 3], [29, 97, 5], [34, 103, 5], [39, 109, 5], [44, 115, 5], [49, 67, 5], [54, 73, 5], [59, 121, 22], [81, 161, 19]]
+  };
+  function undoV3(u) {
+    var shift = u.mufV === 2 ? 12 : 0, back = { f: {}, q: {} };
+    ['f', 'q'].forEach(function (f) { V3_PARTS[f].forEach(function (p) { for (var i = 0; i < p[2]; i++) back[f][p[1] + i] = p[0] + i; }); });
+    function old(f, n) { n = +n; return back[f][n >= 149 ? n + shift : n]; }
+    function oldKey(k) { var m = /^([fq])(\d+)$/.exec(k || ''); return !m ? k : old(m[1], m[2]) ? m[1] + old(m[1], m[2]) : null; }
+    var prog = {};
+    Object.keys(u.progress).forEach(function (k) { var o = oldKey(k); if (o) prog[o] = u.progress[k]; });
+    u.progress = prog;
+    ['f', 'q'].forEach(function (f) { var n = u.last[f]; while (n > 1 && !old(f, n)) n--; u.last[f] = old(f, n) || 1; });
+    u.results.forEach(function (r) { if (r.key) r.key = oldKey(r.key); });
+    delete u.mufV;
   }
   function load() {
     try { DB = JSON.parse(localStorage.getItem(STORE_KEY)); } catch (e) { DB = null; }

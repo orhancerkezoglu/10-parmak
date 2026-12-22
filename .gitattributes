@@ -1,0 +1,2 @@
+# Windows komut dosyalari satir sonlariyla (CRLF) aynen saklanir
+*.cmd -text

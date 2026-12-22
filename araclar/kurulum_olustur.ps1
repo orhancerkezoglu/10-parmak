@@ -8,8 +8,9 @@ New-Item -ItemType Directory -Path $stage | Out-Null
 $zipPath = Join-Path $stage '10parmak_paket.zip'
 $cmdSrc = Join-Path $root '10 Parmak.cmd'
 $webSrc = Join-Path $root 'web'
+$agSrc = Join-Path $root 'ag_yardimcisi.ps1'
 
-Compress-Archive -Path $cmdSrc, $webSrc -DestinationPath $zipPath -CompressionLevel Optimal -Force
+Compress-Archive -Path $cmdSrc, $agSrc, $webSrc -DestinationPath $zipPath -CompressionLevel Optimal -Force
 
 $kurCmd = @'
 @echo off
