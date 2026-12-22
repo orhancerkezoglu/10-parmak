@@ -59,7 +59,19 @@
   var katip1 = '[Dm]D4:.75 A4:.25 A4:.5 A4:.5 | [Gm]Bb4:.25 A4:.25 Bb4:.25 C5:.25 [Dm]A4:.5 A4:.5 | [Gm]G4:.5 G4:.25 G4:.25 F4:.5 G4:.5 | [Dm]A4:2';
   var katip2 = '[Dm]D4:.75 E4:.25 F4:.5 G4:.5 | A4:.25 Bb4:.25 A4:.25 G4:.25 F4:.25 E4:.25 D4:.5 | [Gm]G4:.25 F4:.25 F4:.25 E4:.25 [A]E4:.25 D4:.25 D4:.25 C#4:.25 | ';
 
+  // Acem Kızı: 15/8 (ölçü 7,5 dörtlük); aradaki susmalar önceki notanın uzamasıyla geçilir
+  var acem1 = '[F]F5:.25 F5:.25 F5:.5 G5:.375 A5:.125 G5:.25 F5:.25 [C]E5:.5 F5:.375 G5:.125 F5:.25 E5:.25 ' +
+    '[Dm]D5:.5 D5:.125 C5:.125 D5:.25 E5:.125 F5:.125 E5:.125 F5:.125 E5:.25 D5:.25 [F]C5:.25 D5:.25 C5:1 | ';
+  var acem2 = ' D5:.5 Eb5:.125 F5:.125 Eb5:.125 F5:.125 D5:.25 C5:.25 [Cm]C5:.5 Eb5:.25 D5:.25 C5:.25 Bb4:.25 ' +
+    '[Dm]A4:.5 D5:.25 C5:.25 [Gm]Bb4:.125 C5:.125 Bb4:.125 C5:.125 Bb4:.25 A4:.25 [Am]A4:.25 A4:1.25';
+  var acemNak = acem1 + '[Bb]F5:.5 F5:.25 D5:.25' + acem2;
+  var acemSoz = '[F]A5:.25 A5:.25 A5:.5 Bb5:.5 C6:.25 A5:.25 A5:.5 A5:.75 F5:.25 [C]G5:.5 A5:.5 [Gm]G5:.25 A5:.125 Bb5:.125 A5:.25 G5:.25 [F]F5:.25 E5:.25 F5:1 | ' +
+    '[F]A5:.5 A5:.25 G5:.25 G5:.25 F5:.25 A5:.75 G5:.25 [C]G5:.25 E5:.25 F5:.125 E5:.125 F5:.125 G5:.125 F5:.25 E5:.25 ' +
+    '[Bb]D5:.25 D5:.25 Eb5:.25 C5:.25 D5:.5 Eb5:.25 C5:.25 [F]C5:.25 C5:1.25';
+
   window.SARKILAR = [
+    { id: 'acem', ad: 'Acem Kızı', kim: 'Kırşehir türküsü', bpm: 54, olcu: 7.5, giris: 7, zor: 3, renk: '#9f1239',
+      n: acem1 + '[Bb]F5:.25 F5:.25 D5:.5' + acem2 + ' | -:.5 ' + acemSoz + ' | -:.5 ' + acemNak + ' | -:.5 ' + acemNak },
     { id: 'uskudar', ad: 'Üsküdar’a Gider İken', kim: 'İstanbul türküsü (Kâtibim)', bpm: 72, olcu: 2, giris: 0, zor: 2, renk: '#dc2626',
       n: tekrar(katip1, 2) + ' | ' + katip2 + '[A]E4:2 | ' + katip2 + '[Dm]D4:2' },
     { id: 'jacques', ad: 'Frère Jacques', kim: 'Fransız çocuk ezgisi', bpm: 116, olcu: 4, giris: 0, zor: 1, renk: '#0891b2',
