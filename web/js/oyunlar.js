@@ -48,6 +48,7 @@
     g.scores = g.scores || {}; g.plays = g.plays || {}; g.badges = g.badges || {};
     g.words = g.words || 0;
     g.net = g.net || { races: 0, wins: 0 };
+    g.piano = Object.assign({ src: 'ders', hint: true, songs: {} }, g.piano); // piyano.js; songs: { şarkı: { st: yıldız, sp: hız, n: kaç kez } }
     g.levels = g.levels || {}; // 'f-dusen': { cur: 12, done: { 1: 3, 2: 1 } }  (seviye: yıldız)
     return g;
   }
@@ -108,6 +109,10 @@
       x.cur = Math.max(x.cur || 0, y.cur || 0);
       Object.keys(y.done || {}).forEach(function (n) { x.done[n] = Math.max(x.done[n] || 0, y.done[n]); });
     });
+    Object.keys(b.piano.songs).forEach(function (id) {
+      var x = a.piano.songs[id] || (a.piano.songs[id] = { st: 0, sp: 0, n: 0 }), y = b.piano.songs[id];
+      ['st', 'sp', 'n'].forEach(function (k) { x[k] = Math.max(x[k], APP.num(y[k])); });
+    });
     a.words = Math.max(a.words, b.words);
     ['races', 'wins'].forEach(function (k) { a.net[k] = Math.max(a.net[k], b.net[k]); });
   };
@@ -157,8 +162,9 @@
     });
     return POOL;
   }
-  function buildWords(min, max) {
-    var allowed = {}, known = letters(); known.forEach(function (c) { allowed[c] = 1; });
+  function buildWords(min, max) { return wordsFor(letters(), min, max); }
+  function wordsFor(known, min, max) {
+    var allowed = {}; known.forEach(function (c) { allowed[c] = 1; });
     var seen = {}, list = [];
     wordPool().forEach(function (w) {
       w = low(w);
@@ -737,6 +743,7 @@
   // Ağ yarışı (agyaris.js) oyun ekranını, klavyeyi ve çizimleri buradan kullanır
   APP.KIT = {
     W: W, H: H, Stream: Stream, streamText: streamText, car: car, road: road, sky: sky, text: text, gdata: gdata, reached: function () { return reachedLesson(APP.user()); }, levelName: levelName, acc: acc,
+    levelLetters: levelLetters, allLetters: allLetters, wordsFor: wordsFor, // piyano.js
     view: view1, close: function () { G = null; },
     ctx: function () { return ctx; },
     start: function (game, title) { // game: { stream, tick, key, draw, ... }

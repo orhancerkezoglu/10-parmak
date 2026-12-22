@@ -6,6 +6,7 @@
 <title>10 Parmak</title>
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/oyunlar.css">
+<link rel="stylesheet" href="css/piyano.css">
 </head>
 <body>
 <div id="viewport">
@@ -49,6 +50,7 @@
     <symbol id="i-text" viewBox="0 0 40 40"><rect x="7" y="6" width="22" height="28" fill="#fff" stroke="#556"/><path d="M11 12h14M11 17h14M11 22h9" stroke="#889" stroke-width="1.5"/><path d="M33 12L20 29l-4 2 1-4L30 9z" fill="#f3b21e" stroke="#8a5d00"/></symbol>
     <symbol id="i-drill" viewBox="0 0 40 40"><path d="M23 4L9 23h9l-3 13 16-20h-9z" fill="#f6c21c" stroke="#a07000"/></symbol>
     <symbol id="i-games" viewBox="0 0 40 40"><path d="M12 12h16c6 0 9 6 9 13 0 6-5 7-8 3l-3-4H14l-3 4c-3 4-8 3-8-3 0-7 3-13 9-13z" fill="url(#g-blue)" stroke="#0a3a8f" stroke-width="1"/><path d="M12 15v7M8.5 18.500h7" stroke="#fff" stroke-width="2.4"/><circle cx="26" cy="20.5" r="2" fill="#ffd24a"/><circle cx="30" cy="16.5" r="2" fill="#ff4a3a"/></symbol>
+    <symbol id="i-piano" viewBox="0 0 40 40"><rect x="5" y="8" width="30" height="24" rx="3" fill="#fff" stroke="#312e81"/><path d="M12.500 8v24M20 8v24M27.500 8v24" stroke="#64748b"/><path d="M10 8h5v14h-5zM17.500 8h5v14h-5zM25 8h5v14h-5z" fill="#1e1b4b"/></symbol>
     <symbol id="i-g-fall" viewBox="0 0 40 40"><g stroke="#77774f" fill="#f8f8da"><rect x="5" y="5" width="9" height="9" rx="1.5"/><rect x="15" y="5" width="9" height="9" rx="1.5"/><rect x="22" y="17" width="9" height="9" rx="1.5" fill="#6fdb64" stroke="#2d8a27"/></g><path d="M12 18v9m-4-4l4 5 4-5" fill="none" stroke="#1f5fd1" stroke-width="2.4"/><rect x="4" y="32" width="32" height="4" fill="#4d5c74"/></symbol>
     <symbol id="i-g-race" viewBox="0 0 40 40"><path d="M3 26v-7l7-1c3-7 6-8 10-8 5 0 7 2 10 8l7 2v6z" fill="url(#g-red)" stroke="#8a0c06" stroke-width=".8"/><path d="M13 18c2-4 3-5 6-5v5zM21 18v-5c3 0 4 1 6 5z" fill="#dcecff"/><circle cx="11" cy="27" r="4.5" fill="#1c2129"/><circle cx="29" cy="27" r="4.5" fill="#1c2129"/><circle cx="11" cy="27" r="1.8" fill="#c9d1dc"/><circle cx="29" cy="27" r="1.8" fill="#c9d1dc"/></symbol>
     <symbol id="i-g-hunt" viewBox="0 0 40 40"><circle cx="20" cy="20" r="13" fill="#ffe58a" stroke="#a86a06" stroke-width="2"/><path d="M20 3v8M20 29v8M3 20h8M29 20h8" stroke="#c5120a" stroke-width="2.4"/><text x="20" y="26" text-anchor="middle" font-family="Verdana, sans-serif" font-size="16" fill="#111">Ğ</text></symbol>
@@ -61,14 +63,14 @@
     <svg class="bg-keyboard" viewBox="0 0 520 600" aria-hidden="true"></svg>
     <canvas class="splash-beam" id="splash-beam" width="1920" height="1080" aria-hidden="true"></canvas>
     <div class="logo splash-logo"><span class="logo-word">10 PARMAK KLAVYE</span></div>
-    <span class="splash-ver">Sürüm 1.4</span>
+    <span class="splash-ver">Sürüm 1.5</span>
     <button class="splash-go" id="splash-go">Geçmek için tıklayın</button>
   </section>
 
   <!-- ===== Kullanıcı seçimi ===== -->
   <section id="screen-users" class="screen">
     <svg class="bg-keyboard" viewBox="0 0 520 600" aria-hidden="true"></svg>
-    <div class="logo users-logo"><span class="logo-grid"></span><span class="logo-word">10 PARMAK</span><span class="logo-sub">on parmak klavye • Sürüm 1.4</span></div>
+    <div class="logo users-logo"><span class="logo-grid"></span><span class="logo-word">10 PARMAK</span><span class="logo-sub">on parmak klavye • Sürüm 1.5</span></div>
     <header class="toolbar">
       <button class="tb" data-act="user-add" title="Kullanıcı ekle"><svg><use href="#i-plus"/></svg><span class="lbl">Kullanıcı ekle</span></button>
       <button class="tb" data-act="user-del" title="Kullanıcı sil"><svg><use href="#i-minus"/></svg><span class="lbl">Kullanıcı sil</span></button>
@@ -101,6 +103,8 @@
     </header>
 
     <button type="button" class="games-btn" data-act="games" title="Oyun menüsünü aç"><svg><use href="#i-games"/></svg>OYUNLAR</button>
+
+    <button type="button" class="games-btn piano-btn" data-act="piano" title="Piyano modunu aç"><svg><use href="#i-piano"/></svg>PİYANO</button>
 
     <div class="field lesson-field"><span id="lesson-info">—</span><span id="lesson-status" class="status"></span></div>
     <div class="field user-field"><span id="session-user">—</span></div>
@@ -217,6 +221,55 @@
     <textarea id="game-input" class="hidden-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Oyun yazı alanı"></textarea>
   </section>
 
+  <!-- ===== Piyano ===== -->
+  <section id="screen-piano" class="screen" tabindex="-1">
+    <header class="toolbar">
+      <button class="tb" id="piano-back" title="Geri"><svg><use href="#i-left"/></svg><span class="lbl">Geri</span></button>
+      <button class="tb" data-act="fullscreen" title="Tam ekran"><svg><use href="#i-full"/></svg><span class="lbl">Tam ekran</span></button>
+      <button class="tb" data-act="help" title="Yardım"><svg><use href="#i-help"/></svg><span class="lbl">Yardım</span></button>
+    </header>
+
+    <div id="piano-menu">
+      <div class="field lesson-field"><span>Piyano: siz yazdıkça süren müzik</span></div>
+      <div class="field user-field"><span id="piano-user"></span></div>
+      <div id="piano-songs"></div>
+      <div id="piano-opts">
+        <div class="po-row"><b>Ne yazayım?</b>
+          <label><input type="radio" name="psrc" value="ders"> Dersimin harfleri</label>
+          <label><input type="radio" name="psrc" value="metin"> Ders metni</label>
+          <label><input type="radio" name="psrc" value="tum"> Tüm harfler</label>
+          <label><input type="radio" name="psrc" value="nota"> Nota tuşları</label>
+          <select id="piano-lesson" aria-label="Ders seçin"></select>
+          <label>Hedef hız <select id="piano-pace"></select> kar/dk</label>
+          <label><input type="checkbox" id="piano-hint"> Basılacak tuşu göster</label></div>
+        <div id="piano-desc"></div>
+        <button type="button" class="txtbtn" id="piano-free">Serbest çal</button>
+      </div>
+    </div>
+
+    <div id="piano-play" class="hidden">
+      <div class="field lesson-field"><span id="pn-title"></span></div>
+      <div class="field user-field"><span id="pn-score"></span></div>
+      <div id="piano-area">
+        <canvas id="piano-canvas"></canvas>
+        <div class="game-ov hidden" id="pn-pause"><span class="txt">Duraklatıldı</span><button class="txtbtn" id="pn-resume">Devam (Esc)</button><button class="txtbtn" id="pn-restart">Yeniden başla</button><button class="txtbtn" id="pn-quit">Şarkılar</button></div>
+        <div class="game-ov hidden" id="pn-over"><div class="go-box"><h3 id="pn-over-title"></h3><div id="pn-over-rows"></div>
+          <div class="go-btns"><button class="txtbtn" id="pn-next">Sıradaki şarkı (Enter)</button><button class="txtbtn" id="pn-again">Tekrar çal</button><button class="txtbtn" id="pn-menu">Şarkılar (Esc)</button></div></div></div>
+        <div id="pn-caps" class="hidden">Caps Lock açık! Harfler büyük yazılıyor.</div>
+      </div>
+      <div class="game-side game-left"><small>Parmak</small><div id="pn-finger"></div><div id="pn-how"></div><button type="button" class="txtbtn" id="pn-demo">Önce dinle</button></div>
+      <div class="game-kb"><div class="keyboard" id="pn-keyboard"></div></div>
+      <div class="game-side game-right">
+        <div class="gs-row"><small>Süre</small><span id="pn-time"></span></div>
+        <div class="gs-row"><small>Hız</small><span id="pn-speed"></span></div>
+        <div class="gs-row"><small>Doğruluk</small><span id="pn-acc"></span></div>
+        <div class="gs-row"><small>Kesintisiz müzik</small><span id="pn-flow"></span></div>
+        <div class="gs-row"><small>Son nota</small><span id="pn-note"></span></div>
+      </div>
+    </div>
+    <textarea id="piano-input" class="hidden-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Piyano yazı alanı"></textarea>
+  </section>
+
   <!-- ===== Pencere kabı ===== -->
   <div id="modal-root" class="modal-root hidden">
     <div class="modal" role="dialog" aria-modal="true">
@@ -239,5 +292,7 @@
 <script src="js/menuler.js"></script>
 <script src="js/oyunlar.js"></script>
 <script src="js/agyaris.js"></script>
+<script src="js/sarkilar.js"></script>
+<script src="js/piyano.js"></script>
 </body>
 </html>

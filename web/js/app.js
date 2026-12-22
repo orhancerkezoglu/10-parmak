@@ -241,7 +241,7 @@
     SND.applause();
   }
   APP.celebrate = celebrate;
-  APP.SND = SND; APP.audio = audio;
+  APP.SND = SND; APP.audio = audio; APP.audioOut = outNode;
 
   // Açılış müziği (Nothing Else Matters — sıcak akustik gitar/arp)
   var spGain = null, spTimers = [], spPlaying = false;

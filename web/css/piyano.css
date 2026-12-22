@@ -1,0 +1,32 @@
+/* 10 Parmak — piyano modu (sahne ölçüsü 960x540; .game-side, .game-kb, .game-ov ortak stilleri oyunlar.css'te) */
+.games-btn.piano-btn { right: 192px; border-color: #c4b5fd; background: linear-gradient(155deg, #8b5cf6 0%, #6d28d9 60%, #4c1d95 100%); box-shadow: 0 3px 10px rgba(109,40,217,.45), inset 0 1px 0 rgba(255,255,255,.4); }
+
+#piano-songs { position: absolute; left: 8px; top: 96px; width: 944px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px 8px; }
+.pcard { display: flex; align-items: center; gap: 9px; min-width: 0; height: 63px; padding: 0 8px; border: 1px solid #cbd5e1; border-left: 5px solid var(--c); border-radius: 12px; text-align: left; color: #0f172a;
+  background: linear-gradient(165deg, #ffffff 0%, #e2e8f0 100%); box-shadow: 0 3px 8px rgba(15,23,42,.25); }
+.pcard:hover { filter: brightness(1.05); }
+.pcard:active { transform: translateY(1px); }
+.pcard:focus-visible { outline: 2px solid #1d4fb8; outline-offset: 1px; }
+.pcard > i { flex: none; width: 30px; height: 30px; border-radius: 50%; font: bold 13px/30px "Segoe UI", sans-serif; text-align: center; color: #fff; background: var(--c); }
+.pcard > span { flex: 1; min-width: 0; }
+.pcard b, .pcard small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pcard b { font-size: 14px; line-height: 18px; }
+.pcard small { font-size: 11px; line-height: 14px; color: #475569; }
+.pcard em { display: flex; align-items: center; gap: 8px; font-style: normal; font-size: 10.5px; line-height: 15px; color: #475569; }
+.pcard .stars { font-size: 12px; }
+
+#piano-opts { position: absolute; left: 8px; top: 449px; width: 944px; height: 82px; padding: 11px 14px; border-radius: 12px; color: #f4f6fa; background: linear-gradient(#334155, #1e293b); box-shadow: 0 3px 8px rgba(15,23,42,.25); }
+.po-row { display: flex; align-items: center; gap: 15px; font-size: 12.5px; white-space: nowrap; }
+.po-row label { display: flex; align-items: center; gap: 5px; cursor: pointer; }
+.po-row input { margin: 0; }
+.po-row select { height: 24px; border: 1px solid #94a3b8; border-radius: 6px; background: #fff; }
+.po-row select:disabled { opacity: .45; }
+#piano-desc { margin-top: 13px; width: 780px; font-size: 12px; color: #cbd5e1; }
+#piano-free { position: absolute; right: 14px; bottom: 11px; }
+
+#piano-area { position: absolute; left: 8px; top: 96px; width: 944px; height: 300px; overflow: hidden; border-radius: 8px; box-shadow: 1px 2px 3px rgba(30,40,60,.45); background: #0b1020; }
+#piano-canvas { display: block; width: 944px; height: 300px; }
+#pn-caps { position: absolute; left: 50%; top: 44px; transform: translateX(-50%); padding: 3px 12px; background: #cc140b; color: #fff; font-weight: bold; font-size: 12px; }
+#pn-finger { height: 20px; margin-top: 2px; font-size: 14px; font-weight: 600; color: #106214; }
+#pn-how { height: 40px; margin: 3px 0 5px; font-size: 11px; line-height: 13px; color: #344; }
+#screen-piano .gs-row { margin-bottom: 5px; }
