@@ -56,7 +56,12 @@
   var jimno = '[G]G5 F#5 C#5 | [D]B4 C#5 D5 | [G]A4:3 | [D]F#4:3';
   var rag1 = '[C]E4:.5 C5 E4:.5 C5 E4:.5 C5:.5 | ', rag2 = '-:2.5 C5:.5 D5:.5 D#5:.5 | [G]E5:.5 C5:.5 D5:.5 E5 B4:.5 D5 | ', ragKos = '[C]E5:.5 C5:.5 D5:.5 E5 C5:.5 D5:.5 C5:.5 | ';
 
+  var katip1 = '[Dm]D4:.75 A4:.25 A4:.5 A4:.5 | [Gm]Bb4:.25 A4:.25 Bb4:.25 C5:.25 [Dm]A4:.5 A4:.5 | [Gm]G4:.5 G4:.25 G4:.25 F4:.5 G4:.5 | [Dm]A4:2';
+  var katip2 = '[Dm]D4:.75 E4:.25 F4:.5 G4:.5 | A4:.25 Bb4:.25 A4:.25 G4:.25 F4:.25 E4:.25 D4:.5 | [Gm]G4:.25 F4:.25 F4:.25 E4:.25 [A]E4:.25 D4:.25 D4:.25 C#4:.25 | ';
+
   window.SARKILAR = [
+    { id: 'uskudar', ad: 'Üsküdar’a Gider İken', kim: 'İstanbul türküsü (Kâtibim)', bpm: 72, olcu: 2, giris: 0, zor: 2, renk: '#dc2626',
+      n: tekrar(katip1, 2) + ' | ' + katip2 + '[A]E4:2 | ' + katip2 + '[Dm]D4:2' },
     { id: 'jacques', ad: 'Frère Jacques', kim: 'Fransız çocuk ezgisi', bpm: 116, olcu: 4, giris: 0, zor: 1, renk: '#0891b2',
       n: tekrar('[F]F4 G4 A4 F4', 2) + ' | ' + tekrar('[F]A4 Bb4 C5:2', 2) + ' | ' + tekrar('[F]C5:.5 D5:.5 C5:.5 Bb4:.5 A4 F4', 2) + ' | ' + tekrar('[F]F4 [C]C4 [F]F4:2', 2) },
     { id: 'ninni', ad: 'Ninni', kim: 'Brahms', bpm: 84, olcu: 3, giris: 1, zor: 1, renk: '#db2777',
